@@ -12,6 +12,8 @@ Goal: a calendar somebody can really carry out, where every entry has a reason a
 
 Read the plan, message and claims file. If they are missing, do the short form with the user first: buyer, goal, promise, hours. Read earlier posts, so nothing is repeated or contradicted. The project's rules win. Today's date and season dates are looked up.
 
+**Handover in: `published-article`** from `blog`: address, question it answers, who it helps, proof, lines that may be quoted, what to ask readers. Test first: open it; does it answer that question? Then give it one place where this question is asked.
+
 ## Steps
 
 1. **Hours first.** Ask how many hours a week exist, and take a third off for messages and replies. If the user says "daily" and has three hours, show the sum and offer what fits.

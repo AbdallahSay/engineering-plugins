@@ -14,6 +14,8 @@ Read the plan: what was the goal, and what number stood beside it before? Read t
 
 **Handover in: `page-map`** from `seo`: addresses, purpose of each page, indexing, structured data, languages. Test first: open the address the campaign will use. Does it answer directly, without a redirect that drops the campaign values? If the map has no page for this promise, ask; do not send people to the home page by default. Without that plugin, ask for the address and open it.
 
+**Handover in: `blog-results`** from `blog`: period, numbers and where read, what worked and how sure, questions people asked, next change. Test first: were there enough visits for the conclusion?
+
 **Handover in: `ad-results`** from `paid-media`: account and period, spent and results, what was tested, what we learned and how sure, stopped or kept, next test. Test first: compare its results with the user's own orders for the same days. If they differ, report both.
 
 ## Steps

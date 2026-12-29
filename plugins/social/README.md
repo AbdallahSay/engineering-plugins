@@ -46,7 +46,7 @@ node --test tests/scripts.test.mjs
 
 ## Works with
 
-- **Receives:** `audience-insight`, `message` and `approved-posts` (marketing), `brand-kit` (ui-ux), `released-facts` (operations), `ad-results` (paid-media).
+- **Receives:** `audience-insight`, `message` and `approved-posts` (marketing), `brand-kit` (ui-ux), `released-facts` (operations), `ad-results` (paid-media), `published-article` (blog).
 - **Delivers:** `social-results` to marketing, content-creation, product and paid-media.
 
 Without them it asks you for the same facts and has a short method for the first posts.

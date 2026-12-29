@@ -30,7 +30,7 @@ Goal: the user says what they want; you know where the work stands, do the next 
 | 4 Plan | Ordered tasks with checks | `testing`, `operations` for environments |
 | 5 Build | Working slice with tests | `backend`, `frontend`, `database`, `testing` |
 | 6 Review and release | Go or no-go, a tried rollback, launch content ready | `full-review`, `app-security`, `operations`, `seo`, `marketing` with `content-creation`, `social` to set the page up, `business` for terms |
-| 7 After release | Customers set up, paying and using it; keep, change or stop | `outreach`, `business`, `customer-success`, `operations`, `marketing`, `social`, `product`; `paid-media` only when the marketing plan says that paid reach is needed |
+| 7 After release | Customers set up, paying and using it; keep, change or stop | `outreach`, `business`, `customer-success`, `operations`, `marketing`, `social`, `blog` for articles, `product`; `paid-media` only when the marketing plan says that paid reach is needed |
 
 Choose from the skills installed in this session; names in the table are a guide. If a plugin is missing, do the work yourself and say which check was weaker for it. Load one or two skills for a step, not a whole plugin.
 

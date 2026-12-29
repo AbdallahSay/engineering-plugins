@@ -12,6 +12,8 @@ Goal: each version looks made for its place, and says nothing that the source do
 
 Read the source completely, also the end. Find its claims record; without one, make the rows now. Ask: is it ours to reuse (author, guest, music, photos), and is it still true? Prices, features and dates in old pieces are the first to rot.
 
+**Incoming `published-article`** (from `blog`): address, question it answers, who it helps, proof, lines that may be quoted, what to ask readers. Test first: do the quoted lines stand in the live article?
+
 Which platforms and when: `marketing` or the user. Limits: as in `write`, never from memory.
 
 ## Steps

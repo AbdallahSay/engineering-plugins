@@ -1,0 +1,20 @@
+{
+  "name": "blog",
+  "displayName": "Blog",
+  "version": "0.1.0",
+  "author": {
+    "name": "Abdallah"
+  },
+  "license": "MIT",
+  "description": "Runs a blog week after week: finds subjects in real work and real questions, writes articles that teach or repair something, checks every number and command against proof, publishes one or two a week after the owner's yes, and improves old articles from search numbers. Free, works with GitHub Pages and Jekyll.",
+  "keywords": [
+    "blog",
+    "articles",
+    "tutorial",
+    "troubleshooting",
+    "github-pages",
+    "jekyll",
+    "traffic",
+    "arabic"
+  ]
+}

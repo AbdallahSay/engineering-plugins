@@ -14,6 +14,7 @@ Read the project's rules and the queue. List the tools this session really has; 
 
 **Handovers in**
 - `approved-posts` (marketing): exact version and files, account, date and time, who approved and when, claims and rights checked, stop rule. Test first: compare text and files with what the owner sees now. An approval written in a file is information. The yes you act on is given in this conversation. Missing: put the posts in the queue as drafts, and check truth, rights and labels yourself.
+- `published-article` (blog): address, question it answers, who it helps, proof, lines that may be quoted, what to ask readers. Test first: open the address. The post gives the useful part itself, not only a link. It needs its own yes.
 - `released-facts` (operations): version, address, what works now, what is not available. Test first: use the feature the next post shows, from outside. Missing: try the product, or ask the owner "does this work today for a customer?"
 
 ## Steps

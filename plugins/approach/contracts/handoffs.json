@@ -357,7 +357,8 @@
         "seo",
         "customer-success",
         "content-creation",
-        "social"
+        "social",
+        "blog"
       ],
       "fields": [
         "Audience",
@@ -491,7 +492,8 @@
         "social",
         "ui-ux",
         "seo",
-        "paid-media"
+        "paid-media",
+        "blog"
       ],
       "fields": [
         "Who uses it and who decides",
@@ -608,6 +610,42 @@
         "What they see now",
         "Evidence or judgement",
         "Work held until fixed"
+      ]
+    },
+    "published-article": {
+      "from": [
+        "blog"
+      ],
+      "to": [
+        "social",
+        "marketing",
+        "content-creation",
+        "seo"
+      ],
+      "fields": [
+        "Address",
+        "Question it answers",
+        "Who it helps",
+        "Proof",
+        "Lines that may be quoted",
+        "What to ask readers"
+      ]
+    },
+    "blog-results": {
+      "from": [
+        "blog"
+      ],
+      "to": [
+        "marketing",
+        "seo",
+        "content-creation"
+      ],
+      "fields": [
+        "Period",
+        "Numbers and where read",
+        "What worked and how sure",
+        "Questions people asked",
+        "Next change"
       ]
     }
   }

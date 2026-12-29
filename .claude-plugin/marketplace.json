@@ -1,6 +1,6 @@
 {
   "name": "engineering-plugins",
-  "description": "Twenty-one Claude Code plugins that take a product from idea to customers: discovery, design, build, review, marketing, sales and operations.",
+  "description": "Twenty-two Claude Code plugins that take a product from idea to customers: discovery, design, build, review, marketing, sales and operations.",
   "owner": {
     "name": "Abdallah"
   },
@@ -79,6 +79,11 @@
       "name": "content-creation",
       "source": "./plugins/content-creation",
       "description": "Posts, images, videos and voice made with free tools, in Arabic and English."
+    },
+    {
+      "name": "blog",
+      "source": "./plugins/blog",
+      "description": "Runs a blog weekly: subjects from real work, articles that teach or repair, proof for every number, owner approval."
     },
     {
       "name": "social",

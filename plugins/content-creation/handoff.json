@@ -9,7 +9,9 @@
     "audience-insight": "ideas",
     "social-results": "ideas",
     "ad-results": "ideas",
-    "ad-notes": "edit"
+    "ad-notes": "edit",
+    "published-article": "repurpose",
+    "blog-results": "ideas"
   },
   "delivers": {
     "content-pack": "edit",

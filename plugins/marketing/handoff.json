@@ -9,7 +9,9 @@
     "brand-kit": "brief",
     "social-results": "reach",
     "ad-results": "measure",
-    "ad-notes": "review"
+    "ad-notes": "review",
+    "published-article": "calendar",
+    "blog-results": "measure"
   },
   "delivers": {
     "message": "message",

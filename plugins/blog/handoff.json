@@ -1,0 +1,10 @@
+{
+  "receives": {
+    "audience-insight": "topics",
+    "message": "start"
+  },
+  "delivers": {
+    "published-article": "publish",
+    "blog-results": "grow"
+  }
+}

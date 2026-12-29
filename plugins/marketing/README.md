@@ -50,7 +50,7 @@ The first reads your content file, the claims file beside it, and the media file
 
 ## Works with
 
-- **Receives:** `demand-decision` (product), `released-facts` (operations), `page-map` (seo), `brand-kit` (ui-ux), `content-pack` (content-creation), `customer-questions` (outreach), `customer-signals` (customer-success), `social-results` (social), `ad-notes` and `ad-results` (paid-media).
+- **Receives:** `demand-decision` (product), `released-facts` (operations), `page-map` (seo), `brand-kit` (ui-ux), `content-pack` (content-creation), `customer-questions` (outreach), `customer-signals` (customer-success), `social-results` (social), `ad-notes` and `ad-results` (paid-media), `published-article` and `blog-results` (blog).
 - **Delivers:** `message` to outreach, seo, content-creation and customer-success; `content-brief` to content-creation; `audience-insight` to content-creation, social, paid-media, ui-ux and seo; `approved-posts` to social; `ad-brief` to paid-media.
 
 Without them it asks you for the same facts, and has a short method for simple pieces.

@@ -60,7 +60,7 @@ node --test tests/scripts.test.mjs
 
 ## بيشتغل مع مين
 
-- **بيستلم:** `demand-decision` من product، و`released-facts` من operations، و`page-map` من seo، و`brand-kit` من ui-ux، و`content-pack` من content-creation، و`customer-questions` من outreach، و`customer-signals` من customer-success، و`social-results` من social، و`ad-notes` و`ad-results` من paid-media.
+- **بيستلم:** `demand-decision` من product، و`released-facts` من operations، و`page-map` من seo، و`brand-kit` من ui-ux، و`content-pack` من content-creation، و`customer-questions` من outreach، و`customer-signals` من customer-success، و`social-results` من social، و`ad-notes` و`ad-results` من paid-media، و`published-article` و`blog-results` من blog.
 - **بيسلّم:** `message` لـ outreach وseo وcontent-creation وcustomer-success، و`content-brief` لـ content-creation، و`audience-insight` لـ content-creation وsocial وpaid-media وui-ux وseo، و`approved-posts` لـ social، و`ad-brief` لـ paid-media.
 
 لو الـ plugins دي مش عندك، هيسألك عن نفس المعلومات، وعنده طريقة قصيرة للبوستات والفيديوهات البسيطة.

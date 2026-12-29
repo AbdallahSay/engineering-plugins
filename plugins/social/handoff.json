@@ -5,7 +5,8 @@
     "brand-kit": "start",
     "released-facts": "publish",
     "approved-posts": "publish",
-    "ad-results": "grow"
+    "ad-results": "grow",
+    "published-article": "publish"
   },
   "delivers": {
     "social-results": "read"

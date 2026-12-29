@@ -1,6 +1,6 @@
 # Engineering plugins
 
-21 open-source plugins for Claude Code that take a project from an idea to its first customers. One plugin leads the work, and each of the others covers one field.
+22 open-source plugins for Claude Code that take a project from an idea to its first customers. One plugin leads the work, and each of the others covers one field.
 
 - [Interactive guide, in Arabic](https://abdallahsay.github.io/engineering-plugins/)
 - [بالعربي](#بالعربي)
@@ -44,6 +44,7 @@ Each name links to its instructions, conditions, limits and what it sends outsid
 | [seo](plugins/seo/README.md) | Search visibility, in Arabic and other languages |
 | [full-review](plugins/full-review/README.md) | Whole-project review and what is usually forgotten |
 | [marketing](plugins/marketing/README.md) | Who stops and why, message, channels, calendar, measurement |
+| [blog](plugins/blog/README.md) | A blog run weekly: subjects from real work, checked articles, more readers |
 | [social](plugins/social/README.md) | Running social pages from empty: set-up, approved queue, results, growth |
 | [paid-media](plugins/paid-media/README.md) | Meta and Google ads, with a check that can refuse a weak ad |
 | [content-creation](plugins/content-creation/README.md) | Page texts, posts, images and videos with free tools |
@@ -83,7 +84,7 @@ The payments database schema has its own tests. Set `PAYMENTS_TEST_DB` to an emp
 
 <div dir="rtl">
 
-21 إضافة مفتوحة المصدر لـ Claude Code، بتمشي بالمشروع من الفكرة لأول عميل. واحدة بتقود الشغل، وكل واحدة من الباقي متخصصة في مجال.
+22 إضافة مفتوحة المصدر لـ Claude Code، بتمشي بالمشروع من الفكرة لأول عميل. واحدة بتقود الشغل، وكل واحدة من الباقي متخصصة في مجال.
 
 الشغل بيمشي على 8 مراحل، وكل مرحلة بتنتهي ببوابة محتاجة دليل. لو بوابة فشلت، بنرجع للمرحلة اللي فيها السبب، وبنعيد فحص اللي اعتمد عليها بس.
 

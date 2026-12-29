@@ -1,0 +1,2 @@
+// SessionStart hook: tells Claude to use this plugin without being asked. Prints a fixed text; reads and sends nothing.
+console.log('blog plugin: for a blog, article, tutorial, error write-up, weekly posts or blog traffic, load the matching blog skill first: week (what is due), start, topics, explain, publish, grow. Every number and command needs proof from real work. Publishing needs the user\'s yes to that exact text. Never invent experience or promise traffic. Site page text: content-creation. Project rules win.');

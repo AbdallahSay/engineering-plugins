@@ -23,6 +23,10 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/search-console.mjs" now/Pages.csv --before o
 5. **Not indexed?** Read the reason, then sample ten addresses. Most reasons are normal. → `references/search-console.md`
 6. **Name the most likely cause and one test that could disprove it.** Change one thing and wait.
 
+## Handover
+
+**Receives `blog-results`** from `blog`: period, numbers and where read, what worked and how sure, questions asked, next change. Test first: open the export and repeat one number.
+
 ## Failures likely in this job
 
 - SE-49 blaming the last release or "an algorithm update" without looking at the split.

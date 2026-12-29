@@ -38,6 +38,7 @@ For a second, independent opinion on a large site, use the agent `seo-auditor`.
 
 ## Handover
 
+- **Receives `published-article`** from `blog`: address, question it answers, who it helps, proof. Test first: title and first lines in the raw HTML answer that question.
 - **Receives** public pages from frontend: addresses, states, rendering, known gaps. Test one claim first: take the address said to be server-rendered and look for database text in its raw HTML (`--expect`). If that is false, check every other claim yourself too.
 - **Missing addresses or states** (not found, empty, failed): ask for them; do not invent routes. Until then they are "not checked".
 - The result goes back with facts, assumptions and "not checked" apart. Findings that need another address or page plan go to `seo:plan`.

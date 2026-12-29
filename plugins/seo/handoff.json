@@ -4,7 +4,9 @@
     "message": "plan",
     "public-pages": "audit",
     "page-copy": "build",
-    "audience-insight": "plan"
+    "audience-insight": "plan",
+    "published-article": "audit",
+    "blog-results": "measure"
   },
   "delivers": {
     "page-map": "plan"

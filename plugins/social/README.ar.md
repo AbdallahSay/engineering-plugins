@@ -56,7 +56,7 @@ node --test tests/scripts.test.mjs
 
 ## بيشتغل مع مين
 
-- **بيستلم:** `audience-insight` و`message` و`approved-posts` من marketing، و`brand-kit` من ui-ux، و`released-facts` من operations، و`ad-results` من paid-media.
+- **بيستلم:** `audience-insight` و`message` و`approved-posts` من marketing، و`brand-kit` من ui-ux، و`released-facts` من operations، و`ad-results` من paid-media، و`published-article` من blog.
 - **بيسلّم:** `social-results` لـ marketing وcontent-creation وproduct وpaid-media.
 
 لو الـ plugins دي مش عندك، هيسألك عن نفس المعلومات، وعنده طريقة قصيرة لأول بوستات.

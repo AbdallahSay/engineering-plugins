@@ -48,7 +48,7 @@ node --test tests/scripts.test.mjs
 
 ## بيشتغل مع مين
 
-- **بيستلم:** `content-brief` و `message` من marketing، و `released-facts` من operations، و `page-map` من seo، و `screens` و `brand-kit` من ui-ux، و `audience-insight` من marketing، و `social-results` من social، و `ad-notes` و `ad-results` من paid-media.
+- **بيستلم:** `content-brief` و `message` من marketing، و `released-facts` من operations، و `page-map` من seo، و `screens` و `brand-kit` من ui-ux، و `audience-insight` من marketing، و `social-results` من social، و `ad-notes` و `ad-results` من paid-media، و `published-article` و `blog-results` من blog.
 - **بيسلّم:** `content-pack` لـ marketing، و `page-copy` لـ ui-ux و frontend و seo.
 
 ولو مفيش غيره متثبّت، بيسألك إنت، أو يستخدم ألوان وخطوط محايدة ويقول كده.

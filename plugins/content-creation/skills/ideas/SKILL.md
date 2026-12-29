@@ -22,7 +22,7 @@ Read the project's own notes: message, brand voice, claims, earlier pieces. What
 
 **Look at the product before talking about it.** Open what the buyer will really see, on a phone. Does it show what they asked to see, and would it stop them without our words? No: hold the piece and send **`design-notes`** to `ui-ux` (screen, what the customer wanted, what they see now, evidence or judgement, work held). A clever opening over a weak design buys a disappointed visitor.
 
-**Incoming `social-results` or `ad-results`:** test first whether there were enough posts or people for the conclusion. Repeat the idea that won in a new scene, not the same piece.
+**Incoming `social-results`, `ad-results` or `blog-results`:** test first whether there were enough posts or people for the conclusion. Repeat the idea that won in a new scene, not the same piece.
 
 **One post for a small business?** One question for what is missing (what, price, where, how to order), one angle, one piece: `references/one-post.md`.
 

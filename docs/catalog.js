@@ -431,6 +431,7 @@ export const CATALOG = {
   "mcp": [],
   "arabic": true,
   "from": [
+   "blog",
    "content-creation",
    "frontend",
    "marketing",
@@ -514,6 +515,7 @@ export const CATALOG = {
   "mcp": [],
   "arabic": true,
   "from": [
+   "blog",
    "content-creation",
    "customer-success",
    "operations",
@@ -525,6 +527,7 @@ export const CATALOG = {
    "ui-ux"
   ],
   "to": [
+   "blog",
    "content-creation",
    "customer-success",
    "outreach",
@@ -561,6 +564,7 @@ export const CATALOG = {
   "mcp": [],
   "arabic": true,
   "from": [
+   "blog",
    "marketing",
    "operations",
    "paid-media",
@@ -574,6 +578,35 @@ export const CATALOG = {
    "paid-media",
    "seo",
    "ui-ux"
+  ]
+ },
+ "blog": {
+  "skills": [
+   "ai-pitfalls",
+   "explain",
+   "grow",
+   "learn",
+   "publish",
+   "start",
+   "topics",
+   "week"
+  ],
+  "scripts": [
+   "blog.mjs"
+  ],
+  "agents": [
+   "blog-reader"
+  ],
+  "mcp": [],
+  "arabic": true,
+  "from": [
+   "marketing"
+  ],
+  "to": [
+   "content-creation",
+   "marketing",
+   "seo",
+   "social"
   ]
  },
  "social": {
@@ -597,6 +630,7 @@ export const CATALOG = {
   "mcp": [],
   "arabic": true,
   "from": [
+   "blog",
    "marketing",
    "operations",
    "paid-media",

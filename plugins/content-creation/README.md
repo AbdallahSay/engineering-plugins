@@ -48,7 +48,7 @@ The first three read the files you name and print leads; unfilled templates give
 
 ## Works with
 
-- **Receives:** `content-brief` and `message` (marketing), `released-facts` (operations), `page-map` (seo), `screens` and `brand-kit` (ui-ux), `audience-insight` (marketing), `social-results` (social), `ad-notes` and `ad-results` (paid-media).
+- **Receives:** `content-brief` and `message` (marketing), `released-facts` (operations), `page-map` (seo), `screens` and `brand-kit` (ui-ux), `audience-insight` (marketing), `social-results` (social), `ad-notes` and `ad-results` (paid-media), `published-article` and `blog-results` (blog).
 - **Delivers:** `content-pack` (to marketing), `page-copy` (to ui-ux, frontend and seo).
 
 Without them it asks you, or uses neutral colours and fonts and says so.

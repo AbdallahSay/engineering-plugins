@@ -38,7 +38,7 @@ export const GROUPS = [
   { name: 'القيادة', plugins: ['approach'] },
   { name: 'الفكرة والتصميم', plugins: ['product', 'system-design', 'architecture', 'ui-ux', 'app-security', 'payments'] },
   { name: 'التنفيذ والجودة', plugins: ['backend', 'frontend', 'database', 'testing', 'seo', 'full-review'] },
-  { name: 'السوق', plugins: ['marketing', 'content-creation', 'social', 'paid-media', 'outreach'] },
+  { name: 'السوق', plugins: ['marketing', 'content-creation', 'blog', 'social', 'paid-media', 'outreach'] },
   { name: 'بعد البيع', plugins: ['business', 'customer-success', 'operations'] },
 ];
 
@@ -57,6 +57,7 @@ export const ABOUT = {
   seo: 'ظهور الصفحات في البحث، بالعربي وبكذا لغة.',
   'full-review': 'مراجعة كاملة، وقايمة بالحاجات اللي بتتنسي.',
   marketing: 'يدوّر مين هيقف وليه، وبعدها الرسالة والقنوات والجدول والقياس.',
+  blog: 'يدير المدونة كل أسبوع: موضوع من شغل حقيقي، ومقال متراجع، ونشر بموافقتك.',
   social: 'يدير الصفحة من وهي فاضية: تجهيز، ونشر بموافقتك، وتعلّم من النتايج.',
   'paid-media': 'إعلانات Meta وGoogle، وبيوقف الإعلان الضعيف ويرجّعه بملاحظات.',
   'content-creation': 'كلام صفحات المشروع، والبوستات والصور والفيديوهات، بأدوات مجانية.',
