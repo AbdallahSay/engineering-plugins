@@ -122,7 +122,7 @@ export function check(blog, a, all, now) {
   const inner = [...a.prose.matchAll(/\]\((\/[^)\s#]*)/g)].map((m) => m[1]).filter((x) => !/\.\w+$/.test(x));
   for (const l of inner) if (!known.has(l) && !existsSync(join(blog, `${l.replace(/\/$/, '')}.md`)) && l !== '/') add('BL-10', `link to a page that is not published: ${l}`);
   if (known.size > 1 && a.kind === 'draft' && !inner.some((l) => known.has(l))) add('BL-10', 'no link to another article of this blog');
-  if (/\b(?:TODO|TBD|lorem ipsum)\b|\[(?:اكتب|ضع|insert)[^\]]*\]/i.test(a.prose)) add('BL-06', 'an unfinished place is left in the text');
+  if (/\b(?:TODO|TBD|lorem ipsum)\b|\[(?:اكتب|ضع|insert)[^\]]*\](?!\()/i.test(a.prose)) add('BL-06', 'an unfinished place is left in the text');
   const pf = join(paths(blog).proof, `${a.slug}.md`);
   if (existsSync(pf)) {
     const p = readProof(read(pf));

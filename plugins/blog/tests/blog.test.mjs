@@ -39,6 +39,10 @@ test('BL-05 worn phrases in two languages; ordinary words pass', () => {
   for (const x of ['في عالمنا اليوم كل حاجة سريعة.', 'في هذا المقال هنشرح.', 'Let\'s dive into it.']) assert.deepEqual(ids(blog({ body: `${x}\n\n${BODY}` })), ['BL-05'], x);
   for (const x of ['الاختبار مهم.', 'في الموقع ده زرار.', 'المشكلة دي حصلت النهارده.', 'العالم كله نايم.', 'في الأول شغّل الأمر.']) assert.deepEqual(leads(blog({ body: `${x}\n\n${BODY}` })), [], x);
 });
+test('BL-06 an unfinished place; a link that says "write here" passes', () => {
+  assert.deepEqual(ids(blog({ body: `${BODY}\n\n[اكتب الرقم]` })), ['BL-06']);
+  assert.deepEqual(leads(blog({ body: `${BODY}\n\n[اكتبها هنا](https://example.com/x)` })), []);
+});
 test('BL-07 an error article without the error text', () => assert.ok(ids(blog({ body: 'كلام عن غلطة من غير نصها. '.repeat(40) + '[أول](/first/)' })).includes('BL-07')));
 test('BL-08 private things; documentation addresses pass', () => {
   for (const x of ['C:\\Users\\sam\\x', ['sam', 'gmail.com'].join('@'), '8.8.4.4', `ghp_${'a'.repeat(30)}`]) assert.ok(ids(blog({ body: `${BODY}\n\n\`${x}\`` })).includes('BL-08'), x);
