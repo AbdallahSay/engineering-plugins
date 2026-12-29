@@ -27,7 +27,7 @@ A goal of months is planned and renewed by `approach:lead` (its page about stand
 3. Each task: one sitting, one owner, a sign that it is finished. "Grow the blog" is no task; "write down five people who are learning this now" is.
 4. `--who me` only for what they alone can do: approve, sign in, talk to people, pay. All else is `--who claude`.
 5. What comes back gets `--every 7`. A free day stays free.
-6. Show the weeks and ask what does not fit their days, before calling it the plan.
+6. Show the weeks as decided. They say what does not fit their days; do not ask them to choose subjects or order.
 
 ## Keeping it honest
 
