@@ -22,7 +22,7 @@ They came with something else? Two lines about today, then their request. Nothin
 
 A goal of months is planned and renewed by `approach:lead` (its page about standing goals); this skill shows the result and keeps the dates.
 
-1. **Goal and stage** come from the plugin that owns the work: `approach.mjs status` for a project, `blog:grow` and `blog:first-readers` for a blog, `marketing:calendar` for campaigns. The agenda only puts dates on it.
+1. **Goal and stage** come from the plugin that owns the work: `approach.mjs status` for a project, `blog:grow` and `blog:first-readers` for a blog if that plugin is installed, `marketing:calendar` for campaigns. The agenda only puts dates on it.
 2. Next two weeks in single tasks, weeks three and four roughly. Later weeks wait until these have taught something.
 3. Each task: one sitting, one owner, a sign that it is finished. "Grow the blog" is no task; "write down five people who are learning this now" is.
 4. `--who me` only for what they alone can do: approve, sign in, talk to people, pay. All else is `--who claude`.

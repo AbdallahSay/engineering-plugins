@@ -81,11 +81,6 @@
       "description": "Posts, images, videos and voice made with free tools, in Arabic and English."
     },
     {
-      "name": "blog",
-      "source": "./plugins/blog",
-      "description": "Runs a blog weekly: subjects from real work, articles that teach or repair, proof for every number, owner approval."
-    },
-    {
       "name": "social",
       "source": "./plugins/social",
       "description": "Runs social pages from empty: set-up, approved queue, results, and what reaches new people."

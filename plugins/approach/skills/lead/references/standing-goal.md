@@ -1,6 +1,6 @@
 # A goal that runs for months
 
-You own the road; the plugin of the field owns the craft. For a blog load `blog:lead`, `blog:grow`, `blog:first-readers`, `blog:cases`; for a product `marketing:plan`, `product:learn-from-usage`; for clients `outreach:pipeline`.
+You own the road; the plugin of the field owns the craft. For a blog, when a `blog` plugin is installed (it is not part of this collection), load `blog:lead`, `blog:grow`, `blog:first-readers`, `blog:cases`, otherwise `content-creation:write` and `seo:plan`; for a product `marketing:plan`, `product:learn-from-usage`; for clients `outreach:pipeline`.
 
 ## Who decides
 

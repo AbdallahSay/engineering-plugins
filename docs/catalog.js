@@ -582,35 +582,6 @@ export const CATALOG = {
    "ui-ux"
   ]
  },
- "blog": {
-  "skills": [
-   "ai-pitfalls",
-   "explain",
-   "grow",
-   "learn",
-   "publish",
-   "start",
-   "topics",
-   "week"
-  ],
-  "scripts": [
-   "blog.mjs"
-  ],
-  "agents": [
-   "blog-reader"
-  ],
-  "mcp": [],
-  "arabic": true,
-  "from": [
-   "marketing"
-  ],
-  "to": [
-   "content-creation",
-   "marketing",
-   "seo",
-   "social"
-  ]
- },
  "social": {
   "skills": [
    "ai-pitfalls",
