@@ -1,0 +1,22 @@
+{
+  "name": "marketing",
+  "displayName": "Marketing",
+  "version": "0.1.0",
+  "author": {
+    "name": "Abdallah"
+  },
+  "license": "MIT",
+  "description": "Marketing for a real product: launch plan, message and offer, calendar, content briefs, small ad tests, replies, WhatsApp messages, campaign links, results and a review before publishing. Every claim is traced to a source, and nothing is published without the owner's approval. Works without paid tools.",
+  "keywords": [
+    "marketing",
+    "social-media",
+    "content-calendar",
+    "launch",
+    "arabic",
+    "ads",
+    "whatsapp",
+    "utm",
+    "claims",
+    "positioning"
+  ]
+}

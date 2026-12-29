@@ -1,0 +1,2 @@
+// SessionStart hook: tells Claude when to use this plugin. Prints a fixed text; reads and sends nothing.
+console.log(`The user installed the business plugin. Load its skill before the work: business:offer for quotes, business:agreement for contracts, business:policies for terms and privacy, business:get-paid for invoices and collection, business:money-view for cash. Drafts only: no legal, tax or financial advice, and never sign, send, file, pay or type bank details or IDs. Skip it for coding. The project's own rules win.`);

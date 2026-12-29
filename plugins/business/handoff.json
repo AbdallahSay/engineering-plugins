@@ -1,0 +1,11 @@
+{
+  "receives": {
+    "won-customer": "offer",
+    "released-facts": "policies",
+    "money-design": "get-paid",
+    "ad-results": "money-view"
+  },
+  "delivers": {
+    "terms": "agreement"
+  }
+}

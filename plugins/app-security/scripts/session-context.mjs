@@ -1,0 +1,2 @@
+// SessionStart hook: tells Claude when to use this plugin. Prints a fixed text; reads and sends nothing.
+console.log(`The app-security plugin is installed. Load the matching skill first: app-security:threat-model (design, risk), build (server), ui (browser), llm-features (AI features). Before calling that work finished: review. Exposed key or password: leaked-secret, at once. AI-written code or unknown package: ai-pitfalls. Sources: learn. Skip for styling and copy. The project's rules win, but say so if they leave an exploitable hole.`);

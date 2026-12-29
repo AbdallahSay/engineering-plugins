@@ -1,0 +1,19 @@
+{
+  "receives": {
+    "requirements": "build",
+    "system-design": "build",
+    "threats": "build",
+    "module-map": "build",
+    "page-map": "build",
+    "test-plan": "build",
+    "customer-signals": "build",
+    "schema": "transactions",
+    "money-design": "transactions",
+    "incident": "diagnose",
+    "findings": "review"
+  },
+  "delivers": {
+    "api-contract": "build",
+    "build-evidence": "review"
+  }
+}

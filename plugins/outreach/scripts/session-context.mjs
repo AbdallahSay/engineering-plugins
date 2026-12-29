@@ -1,0 +1,2 @@
+// SessionStart hook: tells Claude when to use this plugin. Prints a fixed text; reads and sends nothing.
+console.log(`The outreach plugin is installed. Before finding prospects, writing to a named business, following up, preparing a visit, pilot or referral, or touching a lead file, load the matching outreach skill; start with outreach:target. Nothing is sent without the user's approval of that exact recipient, text and channel. An opt-out is final. Skip it for ads, public content and coding. The project's own rules win.`);

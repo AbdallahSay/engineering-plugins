@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- English post, 1080x1350. Replace every {…}. Fonts: Inter or Noto Sans, both under the SIL Open Font License; nothing is loaded from the internet. -->
+<html lang="en" dir="ltr">
+<meta charset="utf-8">
+<title>Post, English</title>
+<style>
+  :root { --ink: #17211c; --paper: #f6f1e7; --mark: #b5401f; --quiet: #5b655f; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #ddd; }
+  .slide { width: 1080px; height: 1350px; padding: 96px 88px; background: var(--paper); color: var(--ink); display: grid; grid-template-rows: auto 1fr auto; font-family: "Inter", "Noto Sans", "Segoe UI", Arial, sans-serif; font-weight: 400; }
+  .top { font-size: 34px; color: var(--quiet); border-block-end: 4px solid var(--ink); padding-block-end: 28px; }
+  .main { align-self: center; display: grid; gap: 44px; }
+  h1 { font-size: 104px; line-height: 1.12; font-weight: 700; text-wrap: balance; }
+  p { font-size: 46px; line-height: 1.45; max-width: 21em; }
+  .now { color: var(--mark); }
+  .foot { display: flex; justify-content: space-between; align-items: end; gap: 40px; font-size: 34px; color: var(--quiet); }
+  .do { font-size: 42px; font-weight: 700; color: var(--ink); }
+</style>
+<section class="slide">
+  <div class="top">{Product or subject}</div>
+  <div class="main">
+    <h1>{First line: what <span class="now">changes</span> for the customer}</h1>
+    <p>{One or two sentences that keep the promise of the first line. One idea only.}</p>
+  </div>
+  <div class="foot"><span class="do">{One next step}</span><bdi dir="ltr">example.com</bdi></div>
+</section>
+</html>

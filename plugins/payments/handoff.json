@@ -1,0 +1,4 @@
+{
+  "receives": { "requirements": "design" },
+  "delivers": { "money-design": "design" }
+}

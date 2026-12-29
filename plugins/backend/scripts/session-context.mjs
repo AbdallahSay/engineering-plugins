@@ -1,0 +1,2 @@
+// SessionStart hook: tells Claude when to use this plugin. Prints a fixed text; reads and sends nothing.
+console.log(`The backend plugin is installed. Before writing server code load the matching skill: backend:build (endpoints), transactions, jobs, integrations, caching, operate (configuration, telemetry). Slow, failing or hanging server: diagnose. Before calling server work finished: review. Library or framework question: ai-pitfalls. Skip for styling, copy and trivial edits. The project's own rules and conventions win.`);

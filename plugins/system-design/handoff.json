@@ -1,0 +1,4 @@
+{
+  "receives": { "demand-decision": "requirements" },
+  "delivers": { "requirements": "requirements", "system-design": "design" }
+}

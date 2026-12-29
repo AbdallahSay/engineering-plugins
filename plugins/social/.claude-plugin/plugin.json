@@ -1,0 +1,22 @@
+{
+  "name": "social",
+  "displayName": "Social pages",
+  "version": "0.1.0",
+  "author": {
+    "name": "Abdallah"
+  },
+  "license": "MIT",
+  "description": "Runs the social pages of any business or product, starting from an empty one: sets the page up, publishes an approved queue, reads the results, learns what reaches strangers and makes them follow, and changes the next post. Nothing goes out without the owner's yes to that exact version, account and time. Works by hand, without paid tools.",
+  "keywords": [
+    "social-media",
+    "instagram",
+    "tiktok",
+    "youtube-shorts",
+    "facebook",
+    "linkedin",
+    "publishing",
+    "reach",
+    "followers",
+    "arabic"
+  ]
+}

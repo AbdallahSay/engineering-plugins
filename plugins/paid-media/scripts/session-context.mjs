@@ -1,0 +1,2 @@
+// SessionStart hook: tells Claude to use this plugin without being asked. Prints a fixed text; reads and sends nothing.
+console.log('paid-media plugin: for Meta or Google ads, boosting, ad budgets, rejected ads or ad results, load the matching paid-media skill first: preflight (always before money), meta, google, budget, launch, read. Paused drafts only: creating, starting, raising or paying needs the user\'s approval in chat of exact account, content, amount and dates. Never promise results. Skip organic posts and page code. Project rules win.');

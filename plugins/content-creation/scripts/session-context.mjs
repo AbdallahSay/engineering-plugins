@@ -1,0 +1,2 @@
+// SessionStart hook: tells Claude when to use this plugin. Prints a fixed text; reads and sends nothing.
+console.log(`content-creation plugin: load the matching skill before producing posts, scripts, captions, images, videos or voiceover, in English or Arabic; page-copy for the text of site and product pages; ideas when the angle is unclear; edit before calling it finished. Work free on this computer first. Never invent claims, people or screenshots; never publish. Strategy: marketing. Skip for code and internal documents. The project's own rules win.`);

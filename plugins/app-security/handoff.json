@@ -1,0 +1,4 @@
+{
+  "receives": { "requirements": "threat-model", "system-design": "threat-model", "findings": "review" },
+  "delivers": { "threats": "threat-model" }
+}

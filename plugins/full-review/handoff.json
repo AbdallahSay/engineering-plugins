@@ -1,0 +1,13 @@
+{
+  "receives": {
+    "threats": "review",
+    "test-plan": "verify-done",
+    "build-evidence": "verify-done",
+    "incident": "incident",
+    "screens": "review"
+  },
+  "delivers": {
+    "findings": "fix-plan",
+    "release-verdict": "release"
+  }
+}

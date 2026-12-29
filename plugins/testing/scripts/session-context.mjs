@@ -1,0 +1,2 @@
+// SessionStart hook: tells Claude to use this plugin without being asked. Prints a fixed text; reads and sends nothing.
+console.log(`The user installed the testing plugin. Load its skill before the work: testing:plan (what to test), unit, integration, ui, load, diagnose (flaky, slow, CI-only or escaped bug), ci, review (would these tests catch a bug?), learn. Before calling tests done, use ai-pitfalls. Skip for changes without behaviour. The project's own rules win.`);

@@ -1,0 +1,9 @@
+{
+  "name": "system-design",
+  "displayName": "System Design",
+  "version": "0.2.0",
+  "license": "MIT",
+  "author": { "name": "Abdallah" },
+  "description": "Turn an idea into measurable functional and non-functional requirements, a justified system design with capacity and failure plans, and an evidence-based review. Includes 48 known AI mistakes in this field, each with a control, and a curated library.",
+  "keywords": ["system-design", "requirements", "nfr", "capacity", "reliability", "slo", "adr"]
+}

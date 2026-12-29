@@ -1,0 +1,13 @@
+{
+  "receives": {
+    "requirements": "design",
+    "system-design": "design",
+    "money-design": "design",
+    "test-plan": "review",
+    "findings": "review"
+  },
+  "delivers": {
+    "schema": "design",
+    "build-evidence": "migrate"
+  }
+}

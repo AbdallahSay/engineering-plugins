@@ -1,0 +1,92 @@
+{
+  "checked": "2026-12-28",
+  "note": "basis: official = stated on the platform's own page; reported = press or industry reports of a platform change, no official page found; observed = common knowledge of the app, not found stated officially. Counting: utf16 = JavaScript string length; x = weighted count; threads = characters, with each emoji counted as its UTF-8 bytes.",
+  "platforms": {
+    "facebook": {
+      "text": { "max": 63206, "count": "utf16", "basis": "official", "source": "https://www.facebook.com/fb-answers/social-media-character-limits/" },
+      "links": { "tappable": true, "basis": "observed" },
+      "aiLabel": "required", "paidLabel": "Paid partnership label",
+      "formats": {
+        "reel": { "seconds": [3, 90], "ratio": [0.5625, 1.7778], "basis": "official", "source": "https://developers.facebook.com/documentation/video-api/guides/reels-publishing", "note": "3-90 s is the publishing API's limit; Facebook says reels made in the app have no length limit" }
+      }
+    },
+    "instagram": {
+      "text": { "max": 2200, "count": "utf16", "basis": "official", "source": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media/" },
+      "hashtags": { "max": 5, "basis": "reported", "source": "https://www.socialmediatoday.com/news/instagram-implements-new-limits-on-hashtag-use/808309/", "note": "Meta's API page still says 30" },
+      "mentions": { "max": 20, "basis": "official" },
+      "alt": { "max": 1000, "basis": "official" },
+      "links": { "tappable": false, "basis": "observed" },
+      "aiLabel": "required", "paidLabel": "Paid partnership label",
+      "formats": {
+        "image": { "ratio": [0.8, 1.91], "basis": "official" },
+        "carousel": { "items": [2, 20], "basis": "official" },
+        "reel": { "seconds": [3, 900], "basis": "official" },
+        "story": { "seconds": [3, 60], "basis": "official" }
+      }
+    },
+    "threads": {
+      "text": { "max": 500, "count": "threads", "basis": "official", "source": "https://developers.facebook.com/documentation/threads/posts" },
+      "hashtags": { "max": 1, "basis": "official", "note": "only the first valid topic tag counts" },
+      "linkCount": { "max": 5, "basis": "official" },
+      "links": { "tappable": true, "basis": "official" },
+      "aiLabel": "required", "paidLabel": "check in the app",
+      "formats": {
+        "carousel": { "items": [2, 20], "basis": "official" },
+        "video": { "seconds": [0, 300], "basis": "official" }
+      }
+    },
+    "tiktok": {
+      "text": { "max": 2200, "count": "utf16", "basis": "official", "source": "https://developers.tiktok.com/docs/en/content-posting-api-reference-direct-post" },
+      "hashtags": { "max": 5, "basis": "reported", "source": "https://www.socialmediatoday.com/news/tiktok-implements-five-hashtag-limit-per-post/757857/" },
+      "links": { "tappable": false, "basis": "observed" },
+      "aiLabel": "required", "paidLabel": "Commercial content disclosure: Your brand, or Branded content",
+      "formats": {
+        "video": { "seconds": [1, 600], "basis": "official", "source": "https://developers.tiktok.com/doc/content-posting-api-media-requirements", "note": "every account can post 3 minutes; 5 or 10 minutes only some" },
+        "carousel": { "items": [1, 35], "titleMax": 90, "textMax": 4000, "basis": "official", "source": "https://developers.tiktok.com/docs/en/content-posting-api-reference-photo-post" }
+      }
+    },
+    "youtube-shorts": {
+      "title": { "max": 100, "required": true, "basis": "official", "source": "https://support.google.com/youtube/answer/57407?hl=en" },
+      "text": { "max": 5000, "count": "utf16", "basis": "official" },
+      "hashtags": { "max": 60, "basis": "official", "note": "above 60 all are ignored; about three are shown" },
+      "links": { "tappable": false, "basis": "official", "source": "https://support.google.com/youtube/answer/13748639?hl=en" },
+      "aiLabel": "required", "paidLabel": "Paid promotion setting",
+      "formats": {
+        "video": { "seconds": [1, 180], "ratio": [0.1, 1], "basis": "official", "source": "https://support.google.com/youtube/answer/15424877?hl=en", "note": "over 60 seconds, any active copyright claim blocks the Short" }
+      }
+    },
+    "linkedin": {
+      "text": { "max": 3000, "count": "utf16", "basis": "official", "source": "https://www.linkedin.com/help/linkedin/answer/a528176" },
+      "links": { "tappable": true, "basis": "observed" },
+      "aiLabel": "recommended", "paidLabel": "Brand partnership label",
+      "formats": {
+        "video": { "seconds": [3, 600], "ratio": [0.4167, 2.4], "basis": "official", "source": "https://www.linkedin.com/help/linkedin/answer/a1311816" }
+      }
+    },
+    "x": {
+      "text": { "max": 280, "count": "x", "basis": "official", "source": "https://docs.x.com/resources/fundamentals/counting-characters", "note": "Premium accounts can post longer; set long_post: yes" },
+      "textLong": { "max": 25000, "count": "x", "basis": "official" },
+      "alt": { "max": 1000, "basis": "official" },
+      "links": { "tappable": true, "basis": "official" },
+      "aiLabel": "check", "paidLabel": "Paid Partnership content disclosure",
+      "formats": {
+        "video": { "seconds": [0, 140], "basis": "official", "source": "https://help.x.com/en/using-x/premium-longer-videos", "note": "without a subscription" }
+      }
+    },
+    "snapchat": {
+      "text": { "max": 160, "count": "utf16", "basis": "official", "source": "https://developers.snap.com/marketing-api/Public-Profile-API/ProfileAssetManagement" },
+      "links": { "tappable": false, "basis": "observed" },
+      "aiLabel": "check", "paidLabel": "Paid partnership tool",
+      "formats": {
+        "video": { "seconds": [5, 300], "basis": "official", "note": "other Snap pages give 60 or 120 seconds for paid use" },
+        "story": { "seconds": [5, 300], "textMax": 250, "basis": "official" }
+      }
+    },
+    "whatsapp": {
+      "text": { "max": 1024, "count": "utf16", "basis": "official", "source": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/marketing-templates/custom-marketing-templates", "note": "body of a marketing template" },
+      "links": { "tappable": true, "basis": "observed" },
+      "aiLabel": "check", "paidLabel": "not applicable",
+      "formats": {}
+    }
+  }
+}

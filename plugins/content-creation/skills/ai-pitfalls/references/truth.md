@@ -1,0 +1,19 @@
+# Truth, people and rights
+
+**CC-25 Claim without a source.** "Restaurants save 30%", "the first in Egypt". A number makes the text convincing, and nobody asks. Advertising law, and lost trust. Find: `check-text --claims`. Right: row first, sentence second. Basis: judgement about the habit; the duty to prove claims is general in advertising. Control 2 for the missing mark, 4 for whether the source supports it: that means reading.
+
+**CC-26 Mock-up shown as real.** A drawn screen, an invented chat, a dashboard with "1,248 orders". It is prettier than the product. Buyers expect it. Find: compare the picture with the running product. Right: real screenshot with sample data, or the word "illustration" on the picture. Basis: documented: a notice does not repair a misleading picture ([ASA](https://www.asa.org.uk/advice-online/use-of-generative-artificial-intelligence-ai.html)). Control 4: no script knows the product.
+
+**CC-27 Generated product picture.** A burger with six layers for a client who sells two. AI food looks perfect. The customer gets something else. Find: `ai` and `shows product` columns, `check-media`. Right: phone photo by a window. Basis: documented ([ASA examples](https://www.asa.org.uk/news/a-picture-says-a-thousand-words-avoiding-misleading-imagery-in-ads.html)). Control 2 when the record is honest.
+
+**CC-28 Face, voice or likeness without consent.** A guest in the background, a cloned voice, "in the style of" a presenter. The file was there, so it seemed allowed. Harm to a person and legal risk. Find: `check-media` (people without consent). Right: written consent for this use; AI use named separately. Basis: platforms and regulators demand it: see `visual`, rights and labels. Control 2 for the missing entry, 4 for its truth.
+
+**CC-29 No recorded licence.** "Free music", a font from a random site, a photo from an image search. It plays, so it is used. Removal, muted sound, invoice. Find: `check-media`; `render.mjs` reports files loaded from the internet. Right: name, link, date and condition of the licence. Basis: documented in the licences linked in `visual`. Control 2.
+
+**CC-30 "Free" that is not.** AI recommends a well-known library, but its default model forbids commercial use; or a free plan with a watermark. The word "open source" ends the search. The client is in breach. Find: read the licence of program *and* model or voice. Right: `visual`, `references/free-tools.md`; date the check. Basis: documented: [rembg's page](https://github.com/danielgatis/rembg) about its default model. Control 4: licences are texts, and they change.
+
+**CC-31 AI media without a label.** A realistic generated scene published as filmed. It looks real, which is why it was chosen. Less reach, removal, or breach of a rule. Find: `check-media` (`ai` filled, `label` empty). Right: decide by the table in `visual`; set the platform's switch by hand. Basis: official ([YouTube](https://support.google.com/youtube/answer/14328491?hl=en), [Meta](https://about.fb.com/news/2024/04/metas-approach-to-labeling-ai-generated-content-and-manipulated-media/)). Control 2.
+
+**CC-32 Personal data in a picture or file.** A customer's name in a screenshot, blurred; GPS inside a phone photo. The eye looks at the product. Exposure that cannot be taken back. Find: `check-media` (JPEG place data), `video.mjs probe`; read each word of each screenshot. Right: test data and a new screenshot; `video.mjs` drops hidden data. Basis: judgement. Control 1 for hidden data in outputs of `video.mjs`, 2 for JPEG, 4 for names: scripts here do not read pictures.
+
+**CC-33 Platform rule from memory.** "Maximum 60 seconds", "30 hashtags". Was once true and sounds exact. Wrong cut, refused upload. Find: does a link and date stand beside the number? Right: marketing's dated file or the official page today. Basis: judgement. Control 4 here, because a script cannot know today's rule; `marketing` has a checker for posts.

@@ -1,0 +1,8 @@
+{
+  "name": "approach",
+  "displayName": "Approach",
+  "version": "0.1.0",
+  "author": { "name": "Abdallah" },
+  "description": "Leads work from a raw idea to a released product in eight stages with evidence gates. Finds the current stage, orders the tasks, uses the right plugin for each stage, and goes back to the stage where a problem was created when a gate fails.",
+  "keywords": ["workflow", "lifecycle", "iterative", "gates", "planning", "stages"]
+}

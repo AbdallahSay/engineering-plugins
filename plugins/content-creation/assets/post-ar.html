@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- Arabic post, 1080x1350. Replace every {…}. Fonts: Cairo or Noto Sans Arabic, both under the SIL Open Font License; nothing is loaded from the internet. -->
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<title>Post, Arabic</title>
+<style>
+  :root { --ink: #17211c; --paper: #f6f1e7; --mark: #b5401f; --quiet: #5b655f; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #ddd; }
+  .slide { width: 1080px; height: 1350px; padding: 96px 88px; background: var(--paper); color: var(--ink); display: grid; grid-template-rows: auto 1fr auto; font-family: "Cairo", "Noto Sans Arabic", "Noto Sans", "Segoe UI", Tahoma, sans-serif; font-weight: 400; }
+  .top { font-size: 34px; color: var(--quiet); border-block-end: 4px solid var(--ink); padding-block-end: 28px; }
+  .main { align-self: center; display: grid; gap: 44px; }
+  h1 { font-size: 104px; line-height: 1.35; font-weight: 700; text-wrap: balance; }
+  p { font-size: 46px; line-height: 1.7; max-width: 21em; }
+  .now { color: var(--mark); }
+  .foot { display: flex; justify-content: space-between; align-items: end; gap: 40px; font-size: 34px; color: var(--quiet); }
+  .do { font-size: 42px; font-weight: 700; color: var(--ink); }
+</style>
+<section class="slide">
+  <div class="top">{اسم المنتج أو الموضوع}</div>
+  <div class="main">
+    <h1>{السطر الأول: <span class="now">التغيير</span> اللي هيحصل للعميل}</h1>
+    <p>{جملة أو اتنين يوفوا بوعد السطر الأول. فكرة واحدة بس.}</p>
+  </div>
+  <div class="foot"><span class="do">{خطوة واحدة مطلوبة}</span><bdi dir="ltr">example.com</bdi></div>
+</section>
+</html>

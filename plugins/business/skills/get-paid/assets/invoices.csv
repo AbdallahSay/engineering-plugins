@@ -1,0 +1,5 @@
+doc_type,number,date,customer,currency,tax_status,tax_rate,subtotal,tax,total,due_date,valid_until,supplier_tax_id,offer_ref,credits,einvoice_ref,amount_in_words,lines
+offer,Q-0001,2026-02-01,Example Cafe,EGP,excluded,10,5000.00,500.00,5500.00,,2026-02-20,,,,,,Set-up of up to 80 items|1|2000.00; Service month|3|1000.00
+invoice,INV-0001,2026-02-10,Example Cafe,EGP,excluded,10,5000.00,500.00,5500.00,2026-02-24,,EXAMPLE-TAX-ID,Q-0001,,EXAMPLE-REF-1,five thousand five hundred pounds,Set-up of up to 80 items|1|2000.00; Service month|3|1000.00
+invoice,INV-0002,2026-02-15,مطعم المثال,EGP,none,,1200.00,,1200.00,2026-03-01,,,,,EXAMPLE-REF-2,ألف ومائتان جنيه,Service month|1|1200.00
+credit_note,CN-0001,2026-03-05,Example Cafe,EGP,excluded,10,1000.00,100.00,1100.00,,,EXAMPLE-TAX-ID,,INV-0001,EXAMPLE-REF-3,,One undelivered month|1|1000.00

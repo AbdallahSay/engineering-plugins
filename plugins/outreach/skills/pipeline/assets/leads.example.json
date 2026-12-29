@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "exampleData": true,
+  "product": "Demo Menu",
+  "responsible": "Name of the person who answers for this data",
+  "deleteBy": "2027-06-30",
+  "rules": { "maxTouches": 3, "minGapDays": 4 },
+  "signals": { "menu-is-photo": 3, "prices-changed-by-hand": 3, "tourists-ask-for-english": 2, "opened-this-year": 1 },
+  "disqualifiers": ["has-working-digital-menu"],
+  "legalBasis": [],
+  "suppression": [{ "contact": "01000000009", "country": "EG", "date": "2026-12-01", "reason": "asked us to stop" }],
+  "leads": [
+    {
+      "id": "L001", "name": "كافيه نجمة التجربة", "nameOther": "Negmet El Tagroba Cafe", "type": "cafe", "country": "EG", "area": "Example district",
+      "verified": "2026-12-20", "status": "open", "decides": "unknown",
+      "contacts": [
+        { "kind": "phone", "value": "٠١٠٠ ٠٠٠ ٠٠٠١", "publishedFor": "business", "source": "https://cafe-one.example.com/contact", "seen": "2026-12-20" },
+        { "kind": "instagram", "value": "@cafe_one_example", "publishedFor": "business", "source": "https://cafe-one.example.com/contact", "seen": "2026-12-20" }
+      ],
+      "evidence": [{ "signal": "prices-changed-by-hand", "source": "visit", "seen": "2026-12-20" }],
+      "consent": [], "log": [],
+      "next": { "date": "2026-12-29", "channel": "visit", "action": "show the one-page sample after 3 pm" }
+    },
+    {
+      "id": "L002", "name": "Test Kitchen Two", "nameOther": "", "type": "restaurant", "country": "AE", "area": "Example street",
+      "verified": "2026-12-21", "status": "open", "decides": "owner, says the cashier",
+      "contacts": [{ "kind": "form", "value": "https://cafe-two.example.com/contact", "publishedFor": "business", "source": "https://cafe-two.example.com/contact", "seen": "2026-12-21" }],
+      "evidence": [{ "signal": "tourists-ask-for-english", "source": "https://cafe-two.example.com/breakfast", "seen": "2026-12-21" }],
+      "consent": [], "log": []
+    }
+  ]
+}

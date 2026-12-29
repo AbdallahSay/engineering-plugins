@@ -1,0 +1,9 @@
+{
+  "name": "seo",
+  "displayName": "SEO",
+  "version": "0.1.0",
+  "author": { "name": "Abdallah" },
+  "license": "MIT",
+  "description": "Technical and practical SEO: planning, crawlable server-rendered pages, structured data, Arabic and multilingual sites, local business visibility, migrations, Search Console analysis, AI search, audits, and the mistakes AI assistants make in this field. No manipulative tactics and no ranking promises.",
+  "keywords": ["seo", "search", "indexing", "structured-data", "hreflang", "arabic", "sitemap", "search-console", "local-seo", "angular", "dotnet"]
+}

@@ -1,0 +1,9 @@
+{
+  "receives": {
+    "requirements": "choose",
+    "system-design": "structure"
+  },
+  "delivers": {
+    "module-map": "structure"
+  }
+}

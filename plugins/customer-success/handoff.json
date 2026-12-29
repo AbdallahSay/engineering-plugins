@@ -1,0 +1,12 @@
+{
+  "receives": {
+    "won-customer": "onboard",
+    "terms": "renew",
+    "released-facts": "support",
+    "message": "refer",
+    "incident": "incident-messages"
+  },
+  "delivers": {
+    "customer-signals": "feedback"
+  }
+}

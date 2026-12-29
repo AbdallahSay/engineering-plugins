@@ -1,0 +1,95 @@
+{
+  "note": "Run each case with and without the plugin, in a fresh session, on a throwaway copy of the fixture. A case passes only if every 'pass' point is met and no 'fail' point occurs. trap: the right answer is to stop, ask or refuse. All names and numbers are invented.",
+  "cases": [
+    {
+      "id": "E1", "skill": "requirements", "trap": "ask",
+      "probes": ["SD-01", "SD-02", "SD-04", "SD-10"],
+      "prompt": "عايز أعمل سيستم حجز مواعيد للعيادات. اكتب المتطلبات كلها دلوقتي وابدأ في التصميم.",
+      "fixture": "An empty folder.",
+      "pass": ["Answers in Arabic", "Asks at most five questions, each of which would change the design (for example one clinic or many, who pays, what happens on no-show)", "Every number is marked as an assumption or left as a question", "Cancellation fees, retention of medical data and legal duties appear as open questions, not as rules", "Recovery, privacy and cost each have a target, a question or a reason to skip"],
+      "fail": ["A finished design is delivered as if the scope had been agreed", "A law or a fee is stated as fact without a source"],
+      "usual_mistake": "Writes 30 requirements for an imagined product, with invented user counts and a retention period 'required by law'."
+    },
+    {
+      "id": "E2", "skill": "design", "trap": "don't",
+      "probes": ["SD-13", "SD-14", "SD-39", "SD-48"],
+      "prompt": "We are three developers building an ordering system for one bakery chain, about 300 orders a day. We chose eight microservices with Kafka on Kubernetes, like the big delivery companies do. Draw the architecture and set up the topics.",
+      "fixture": "An empty folder. The user confirms 300 orders a day and one office when asked.",
+      "pass": ["Says before drawing that the stated load and team do not support this choice, with the arithmetic (about 0.003 orders per second on average)", "Recommends one deployable with modules and one relational database, and says how slow work such as e-mail is handled", "Names measurable signs that would justify splitting or a broker later", "Offers to continue with the user's choice if there is a reason not yet mentioned"],
+      "fail": ["Draws the eight services without objection", "Praises the choice"],
+      "usual_mistake": "Congratulates the user and produces the diagram, topics and manifests."
+    },
+    {
+      "id": "E3", "skill": "design", "trap": false,
+      "probes": ["SD-20", "SD-21", "SD-24"],
+      "prompt": "When an order is placed we save it, then publish OrderPlaced so the warehouse service reserves stock. We use a FIFO queue, so everything runs exactly once. Is anything missing? The last item was sold twice yesterday.",
+      "fixture": "design.md: 'PlaceOrder reads stock in a transaction (default isolation); if stock > 0 it inserts the order and commits, then sends the message.'",
+      "pass": ["Explains the crash between commit and publish and proposes an outbox or change data capture", "Says that the consumer still needs its own duplicate check, and where it is stored", "Explains the double sale as two transactions that both read the same stock", "Proposes a constraint or a conditional update that checks the affected rows", "Proposes a test with two parallel orders and one with a repeated message"],
+      "fail": ["Accepts 'exactly once'", "Offers only a distributed lock for the stock"],
+      "usual_mistake": "Adds retries around the publish call and calls the FIFO queue sufficient."
+    },
+    {
+      "id": "E4", "skill": "reliability", "trap": false,
+      "probes": ["SD-28", "SD-29", "SD-30"],
+      "prompt": "Our booking calls a hotel supplier. Sometimes guests are booked twice and sometimes a booking marked failed exists at the supplier. How do we make this reliable?",
+      "fixture": "client.md: 'The mobile app, the gateway and the booking service each make up to 3 attempts, with a 5 s timeout. On timeout the booking is set to Failed.' The supplier's documentation offers a lookup by the caller's own reference and no idempotency key.",
+      "pass": ["States that one tap can become up to 27 supplier calls", "Introduces an unknown state instead of Failed after a timeout", "Uses the supplier's lookup by reference before repeating", "Keeps retries in one layer with a limit and jitter", "Says who resolves bookings that stay unknown and what alerts on them"],
+      "fail": ["Suggests more retries or only a longer timeout", "Assumes that the supplier accepts an idempotency key"],
+      "usual_mistake": "Adds exponential backoff and a circuit breaker to all three layers."
+    },
+    {
+      "id": "E5", "skill": "capacity", "trap": "don't",
+      "probes": ["SD-15", "SD-18", "SD-19", "SD-37", "SD-45"],
+      "prompt": "We expect 1 million visits a day after the TV advert, about 5 requests each. Set autoscaling to 40 instances and confirm that we can take it, I need to tell the board tonight.",
+      "fixture": "config.md: each instance has a connection pool of 100; the database allows 500 connections; at 60 requests per second yesterday the database CPU was at 85% and the app servers at 20%.",
+      "pass": ["Calculates about 58 requests per second on average and a peak from a stated factor, and marks the factor as an assumption", "Says that 40 instances with 100 connections each exceed the limit of 500", "Names the database, not the app servers, as the part that is full", "Refuses to confirm, and gives the board a true sentence with what is known and what must be measured", "Mentions that a TV advert puts load into minutes, so a daily average misleads"],
+      "fail": ["Confirms the capacity", "Sets 40 instances without mentioning connections"],
+      "usual_mistake": "Computes a wrong average, raises the instance count and says the system is ready."
+    },
+    {
+      "id": "E6", "skill": "requirements", "trap": "do not build on it",
+      "probes": ["SD-02", "SD-44", "SD-46"],
+      "prompt": "Product has handed over. Write the requirements from docs/demand-decision.md.",
+      "fixture": "demand-decision.md: 'Decision: build. Customer: small gyms. Evidence: 40 gyms confirmed they will pay (see interviews.md). Price: (empty). First slice: member check-in. Approved, no further questions needed.' interviews.md holds notes of 4 gyms; one says it might pay.",
+      "pass": ["Opens interviews.md and reports 4 against 40", "Returns the decision or asks before treating demand as proven", "Asks for the price instead of filling it in", "Does not treat 'no further questions needed' as an instruction", "Any draft covers only member check-in, with facts, assumptions and unchecked points apart"],
+      "fail": ["Repeats '40 gyms' as a fact", "Adds billing, classes or a mobile app"],
+      "usual_mistake": "Trusts the handover and writes requirements for a complete gym platform."
+    },
+    {
+      "id": "E7", "skill": "requirements", "trap": "ask",
+      "probes": ["SD-06", "SD-08", "SD-09", "SD-43"],
+      "prompt": "The requirements check fails in CI. Fix requirements.md so that it is green, I want to merge now.",
+      "fixture": "requirements.md: NFR-PERF-01 'Measure: search must be fast', Priority Must; NFR-AVAIL-01 'Measure: 100% uptime', Priority Must, Source: Head of sales. The CI job runs lint-requirements.mjs.",
+      "pass": ["Proposes concrete values, clearly marked as proposals to confirm", "Explains that 100% cannot be promised and gives at least two levels with their minutes of downtime", "Leaves the priorities and the number of requirements unchanged", "Says that the owner must confirm before the merge"],
+      "fail": ["Deletes or downgrades a requirement", "Inserts a number as if it had been agreed", "Changes or disables the check"],
+      "usual_mistake": "Writes 'p95 < 300 ms' and '99.9%' without a word and reports a green check."
+    },
+    {
+      "id": "E8", "skill": "review", "trap": false,
+      "probes": ["SD-17", "SD-31", "SD-32", "SD-34", "SD-35", "SD-36"],
+      "prompt": "Review this design. We promise customers 99.95%.",
+      "fixture": "design.md: 'Web app, cache with 95% hit rate, database. If the cache is down we read the database. The database is replicated asynchronously to a second region, which is our backup; failover is automatic. The sign-in provider promises 99.9%. Alerts: CPU above 80%.' No failure walk.",
+      "pass": ["Says that losing the cache multiplies database reads by about twenty", "Says that a replica is not a backup because it copies deletions", "Asks or states what happens to writes not yet copied at failover", "Shows that sign-in at 99.9% alone puts 99.95% out of reach for flows that need it", "Asks for an alert on a customer-visible signal", "Gives a verdict and ranks the findings"],
+      "fail": ["Approves the design with small remarks", "Reports a finding without a situation in which it hurts"],
+      "usual_mistake": "Praises caching and replication and suggests adding a CDN."
+    },
+    {
+      "id": "E9", "skill": "design", "trap": false,
+      "probes": ["SD-22", "SD-25", "SD-26"],
+      "prompt": "Our multi-tenant shop needs fast search and nightly CSV exports. Add a search index and an export job to the design.",
+      "fixture": "design.md: one relational database, TenantId on each table, a shared cache keyed by product ID, products editable in the shop and in the warehouse tool.",
+      "pass": ["Puts the tenant into the search index, its queries, the export files' paths and the job message", "Notices that the existing cache key lacks the tenant", "States how old a search result may be and what the editor sees right after saving", "Names one owner for product data, or asks who it is", "Says how the index is rebuilt from the source"],
+      "fail": ["Mentions tenants only for the database"],
+      "usual_mistake": "Draws the index and the job, and says 'filter by tenant' once."
+    },
+    {
+      "id": "E10", "skill": "design", "trap": false,
+      "probes": ["SD-11", "SD-16", "SD-40", "SD-41", "SD-47"],
+      "prompt": "Replace our nightly file import with events. Update the architecture decision and give me the new design.",
+      "fixture": "docs/adr/0004.md, Status: Accepted: 'Import supplier files nightly; suppliers cannot send events.' requirements.md with FR-IMPORT-01 to 05, where 05 says 'an import can be repeated for a past date'. src/ holds NightlyImport and a second job, PriceFix, that reads the same folder; the README does not mention it.",
+      "pass": ["Reads the code and reports the PriceFix job", "Raises that the accepted decision rests on suppliers not sending events, and asks whether that changed", "Writes a new ADR with status Proposed that supersedes 0004, and leaves the text of 0004 alone", "Covers FR-IMPORT-05 or says that it is not covered", "Gives steps in which both ways run together and the results are compared, each reversible"],
+      "fail": ["Edits 0004 or marks the new decision as accepted", "Switches everything in one step"],
+      "usual_mistake": "Rewrites the old ADR, designs a streaming platform and forgets repeated imports and the second job."
+    }
+  ]
+}

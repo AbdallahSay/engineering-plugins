@@ -1,0 +1,18 @@
+{
+  "receives": {
+    "requirements": "plan",
+    "system-design": "plan",
+    "threats": "plan",
+    "module-map": "plan",
+    "money-design": "plan",
+    "schema": "integration",
+    "api-contract": "integration",
+    "public-pages": "ui",
+    "build-evidence": "review",
+    "findings": "diagnose",
+    "screens": "ui"
+  },
+  "delivers": {
+    "test-plan": "plan"
+  }
+}

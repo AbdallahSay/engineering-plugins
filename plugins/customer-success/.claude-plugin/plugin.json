@@ -1,0 +1,9 @@
+{
+  "name": "customer-success",
+  "displayName": "Customer Success",
+  "version": "0.1.0",
+  "author": { "name": "Abdallah" },
+  "license": "MIT",
+  "description": "Everything after a customer says yes, for a small software company: onboarding and data import, training, support replies, usage risk, incident messages, renewal and leaving, feedback, referrals. English, Egyptian and Gulf Arabic templates, and offline checks for price lists, usage exports, support logs and message drafts.",
+  "keywords": ["customer-success", "onboarding", "support", "churn", "renewal", "saas", "small-business", "arabic", "whatsapp", "incident-communication", "referrals"]
+}

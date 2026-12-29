@@ -1,0 +1,2 @@
+// SessionStart hook: tells Claude when to use this plugin. Prints a fixed text; reads and sends nothing.
+console.log(`The operations plugin is installed. Load the matching skill before the work: operations:deploy, server, pipeline, monitor, backup, incident (something is down now), cost-capacity; review before calling it finished; ai-pitfalls when unsure of a command or directive. Skip for code with no effect on a running system. Production changes need the user's yes to that exact action and target. The project's own rules win.`);

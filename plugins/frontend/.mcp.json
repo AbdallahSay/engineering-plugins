@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "angular-cli": {
+      "command": "npx",
+      "args": ["-y", "@angular/cli@22.3.2", "mcp", "--read-only"],
+      "env": { "NG_CLI_ANALYTICS": "false", "NG_DISABLE_VERSION_CHECK": "true" }
+    },
+    "chrome-devtools": {
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@1.17.0", "--isolated", "--headless", "--no-usage-statistics", "--no-performance-crux", "--redact-network-headers"],
+      "env": { "CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS": "1", "CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS": "1" }
+    }
+  }
+}

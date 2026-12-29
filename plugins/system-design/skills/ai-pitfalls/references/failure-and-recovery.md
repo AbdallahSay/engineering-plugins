@@ -1,0 +1,30 @@
+# Failure and recovery: SD-28 to SD-36
+
+Format and levels as in `requirements.md`.
+
+### SD-28 Arrows without an answer
+A clean diagram; no word on what happens when a call is slow, down, repeated or unanswered. Failure is "handled by the framework". · The person on call decides at night. In [198 failures of distributed data systems](https://www.usenix.org/system/files/conference/osdi14/osdi14-paper-yuan.pdf), 92% of the catastrophic ones came from wrong handling of errors the software had already reported. · `lint-design`: calls missing from the failure walk, and empty cells. · One filled row per call. **2** for presence, **3** for truth: 98% of those failures needed three nodes or fewer to reproduce, so a small test is enough. *Documented.*
+
+### SD-29 Retry everywhere
+Retries in the client, the gateway and the service: each looks responsible. · Three layers with four attempts turn one request into 64. Without an idempotency key a retry also charges, books or sends twice. Retries sustained [more than half of 21 studied metastable outages](https://www.usenix.org/publications/loginonline/metastable-failures-wild). · `lint-design`; `estimate --attempts … --layers …`. · One layer, only transient errors, only repeatable operations, backoff with jitter, and a budget near 10% of traffic. Some libraries retry every method by default, for example [.NET's standard handler](https://learn.microsoft.com/en-us/dotnet/core/resilience/http-resilience). **2.** *Documented.*
+
+### SD-30 Timeout read as failure
+"If the payment call times out, mark it failed and let the user try again." · The work may be done; only the reply was lost. · Look for a timeout that leads straight to `Failed`. · Keep a third state, unknown; ask the other side by your own reference, or repeat with the same key. If the other side offers neither, a person resolves it. **1**: a state type with `Unknown`, **3**: stub does the work, then drops the reply. *Judgement*, close to [AWS on idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/).
+
+### SD-31 A fallback that makes it worse
+"If the cache is down, read the database." Sounds resilient. · With a 90% hit rate the database suddenly gets ten times the load. Amazon's [shop went down in 2001](https://aws.amazon.com/builders-library/avoiding-fallback-in-distributed-systems/) through this path, which had never been tried at full load. · `lint-design`. · Decide whether the system must survive an empty cache. If yes, load-test with the cache off; if no, treat the cache as a hard dependency, limit and merge the misses, serve stale values. **3.** *Documented.*
+
+### SD-32 No way back from overload
+The design handles the peak and is silent about the hour after an outage. · Backlog, retries and cold caches keep it down after the cause is gone. In [October 2025](https://aws.amazon.com/message/101925/) part of AWS stayed down for hours after the first fault was fixed, because the recovery work itself timed out and queued up again; no procedure existed. · `estimate --backlog … --arrive … --drain …`; ask who lowers the load, and how. · Drain capacity above arrivals, new work before old where order allows, expiry for work nobody waits for, a tested way to cut load. **2** for the arithmetic, **3** for a recovery test. *Documented.*
+
+### SD-33 Data or configuration sent everywhere at once
+Code is rolled out in stages; a rules file, permission, flag or policy row goes to every node in seconds. "It is only data." · Two large outages of 2025 had this shape: [Cloudflare](https://blog.cloudflare.com/18-november-2025-outage/), a generated file twice its usual size over a fixed limit, and [Google Cloud](https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW), blank fields copied to all regions in seconds. · List everything that changes behaviour without a deployment. · Validate it like outside input, roll out in steps, keep the last good version when the new one is refused, have an off switch. **1** by schema validation at the reader, **3** with an empty, doubled and malformed file. *Documented.*
+
+### SD-34 "We have backups"
+A box called backup, or a replica counted as one. · Replicas copy the mistake. [GitLab in 2017](https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/) found the backup bucket empty and the warning mails rejected. [Atlassian in 2022](https://www.atlassian.com/blog/atlassian-engineering/post-incident-review-april-2022-outage) had good backups but no way to restore 775 customers out of shared stores; some waited 14 days. · `lint-design` catches the missing word, not the missing drill. · RPO and RTO per flow, a restore drill with date and duration, soft deletion first, restore of one tenant thought through. **2**, then **3**: the drill. *Documented.*
+
+### SD-35 Failover that splits or loses writes
+"Automatic failover to the second region." · [GitHub in 2018](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/): 43 seconds without a link, writes accepted on both coasts, 24 hours of degraded service. Asynchronous replicas lose the last seconds by definition. · Ask what happens to writes that reached only the old primary, and whether the app works at the new distance. · Decide in the design: lose seconds, wait for a second copy, or stop writes and let a person choose. Promote only where the app can really run. **1** by failover limits in the tool, **3** by a drill with writes running. *Documented.*
+
+### SD-36 Nobody would notice
+Dashboards for CPU, none for "orders per minute"; alarms and status page run on the thing that fails. Monitoring is listed, so it looks covered. · The customer is the alarm. At GitLab the alert itself had been failing silently. · For each critical flow: which signal goes to whom, within how many minutes, and what if that channel is down? · One business signal per flow, an alarm when an expected success does not arrive, a path outside the system. **3**: break it on purpose in staging and time the alarm. *Documented.*

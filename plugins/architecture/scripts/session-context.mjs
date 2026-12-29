@@ -1,0 +1,2 @@
+// SessionStart hook: tells Claude to use this plugin without being asked. Prints a fixed text; reads and sends nothing.
+console.log(`architecture plugin: for structure inside a codebase, load the matching skill first: choose, structure, domain, enforce, evolve, services, assess, guide-agents, learn. Load ai-pitfalls before adding a layer, project, abstraction or library, and before calling structural work done. Capacity and deployed components: system-design. Skip for edits inside one file or existing pattern. The project's own rules win.`);

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>من الفكرة للعميل: نظام شغل لـ Claude Code</title>
+<meta name="description" content="ثماني مراحل من الفكرة لأول عميل، كل مرحلة لها plugin وبوابة، ولما بوابة تفشل نرجع لمكان السبب.">
+<link rel="canonical" href="https://abdallahsay.github.io/engineering-plugins/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 16h32' stroke='%230b57a4' stroke-width='6'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23fff' stroke='%230b57a4' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">للمحتوى</a>
+<header class="page top"><strong>من الفكرة للعميل</strong>
+<a href="./" aria-current="page">المراحل</a>
+<a href="plugins.html">الـ plugins</a>
+<a href="guide.html">التركيب والشروط</a>
+<a href="https://github.com/AbdallahSay/engineering-plugins">GitHub</a></header>
+<main id="main">
+<div class="page intro"><h1>8 مراحل من الفكرة لأول عميل</h1><p>Claude Code يعرف إنت في أنهي مرحلة، ويمشي بالدليل. اضغط على أي محطة.</p></div>
+<div class="page"><ol class="route" id="route"></ol><div class="detail" id="detail" aria-live="polite"></div></div>
+<section class="page"><h2>صح مش كفاية، لازم يبقى أقوى</h2><p>بعد كل دورة شغل، وقبل ما النتيجة توصلك، بنفتح المنافسين ونقارن، وبندوّر على أضعف نقطة عندنا ونجرّب نقوّيها. لو مابقتش أحسن فعلًا، بنرجّعها. وبنكمّل طول ما بنلاقي حاجة تفيد الزبون أو البيزنس، وما نقفش غير بعد ٣ دورات ورا بعض من غير جديد.</p><p>مثال من نموذج منيو مطعم: الاختبارات كلها كانت ناجحة، بس على موبايل بطيء الأكل كان بيظهر بعد ١١٫٤ ثانية. بعد دورة واحدة بقى يظهر بعد ١٫٣ ثانية.</p></section>
+<section class="page"><h2>لما بوابة تفشل، نرجع لمكان السبب</h2><div class="failures"><div class="choices" id="failures"></div><div class="answer" id="failure" aria-live="polite"></div></div><ol class="route" id="failure-route"></ol></section>
+<section class="page"><h2>مفيش مجال يتساب للآخر</h2><p>كل مجال بياخد هدف من المتطلبات. والأداة بترفض تعدّي المرحلة لو محدش فحصه فيها.</p>
+<table class="early"><thead><tr><th scope="col">المجال</th><th scope="col">في التصميم</th><th scope="col">في أول جزء يتبني</th></tr></thead><tbody><tr><th scope="row">السرعة</th><td data-label="في التصميم">الوقت محسوب على الشبكة والسيرفر وقاعدة البيانات</td><td data-label="في أول جزء">قياس على أول جزء، ببيانات قريبة من الحقيقي</td></tr><tr><th scope="row">الـ SEO</th><td data-label="في التصميم">كلام الصفحة طالع من السيرفر، والروابط ثابتة</td><td data-label="في أول جزء">فتح HTML الخام والتأكد إن الكلام جواه</td></tr><tr><th scope="row">الأمان</th><td data-label="في التصميم">مين يقدر يعمل إيه، وإيه اللي ممكن يتهاجم</td><td data-label="في أول جزء">اختبارات بتحاول تعمل الممنوع</td></tr><tr><th scope="row">البيانات</th><td data-label="في التصميم">القواعد جوه قاعدة البيانات نفسها</td><td data-label="في أول جزء">تجربة التحديث على نسخة فيها بيانات</td></tr><tr><th scope="row">الفلوس</th><td data-label="في التصميم">يحصل إيه لو الدفع اتكرر أو اتأخر</td><td data-label="في أول جزء">رسايل دفع مكررة ومتأخرة</td></tr></tbody></table>
+<p>وبنفس الطريقة: سهولة الاستخدام، والتشغيل، والوصول لأول عملاء. ومعاهم سؤال "ده حقيقي؟": الصورة صورة الحاجة نفسها، والكلمة بيقولها الناس فعلًا، والحركة ماتبانش مصطنعة.</p></section>
+<div class="band"><section class="page"><h2>إزاي بيوصل للناس؟</h2><p>الدورة دي بتلف كل ما تنزل قطعة جديدة. ومفيش حاجة بتتنشر أو تتدفع من غير موافقتك.</p>
+<table class="early"><thead><tr><th scope="col">الخطوة</th><th scope="col">مين</th><th scope="col">بيعمل إيه</th></tr></thead><tbody><tr><th scope="row">يعرف الناس</th><td data-label="مين"><code>marketing</code></td><td data-label="بيعمل إيه">مين بيستخدم ومين بيدفع، بكلامهم هما، وعايزين يشوفوا المنتج إزاي</td></tr><tr><th scope="row">يعمل القطعة</th><td data-label="مين"><code>content-creation</code></td><td data-label="بيعمل إيه">مشهد الزبون عاشه، وصورة تتفهم في ثانية</td></tr><tr><th scope="row">يراجعها</th><td data-label="مين"><code>marketing</code></td><td data-label="بيعمل إيه">يرجّع الغلط، والصح اللي محدش هيقف عنده</td></tr><tr><th scope="row">ينزّلها</th><td data-label="مين"><code>social</code></td><td data-label="بيعمل إيه">النسخة اللي وافقت عليها بالظبط. أي تعديل بعدها يلغي الموافقة</td></tr><tr><th scope="row">يعلن عنها</th><td data-label="مين"><code>paid-media</code></td><td data-label="بيعمل إيه">لو الخطة محتاجة إعلان. وبيوقف الصرف لو القطعة أو الصفحة ضعيفة</td></tr><tr><th scope="row">يتعلم</th><td data-label="مين"><code>social</code> و<code>paid-media</code></td><td data-label="بيعمل إيه">النتيجة ترجع لأول خطوة: اللي كسب يتجرب بمشهد جديد، واللي خسر يتشطب</td></tr></tbody></table>
+<p>مفيش plugin يضمن عدد متابعين أو مبيعات. اللي بيعمله إنه يجرّب ويقيس.</p></section>
+
+<section class="page"><h2>قواعد الشغل</h2><div class="rules">
+<div><h3>كل قرار له نسخة</h3><p>لما قرار يتغير، بنعيد فحص اللي اعتمد عليه بس.</p></div>
+<div><h3>3 مرات لنفس السبب ونقف</h3><p>ساعتها إنت تختار: نقلل المطلوب، أو نغيّر القرار، أو تقبل المخاطرة، أو نوقف.</p></div>
+<div><h3>مفيش "خلص" من غير دليل</h3><p>أمر اشتغل ونتيجته، أو صفحة اتشافت. اللي ماتفحصش بيتكتب إنه ماتفحصش.</p></div>
+<div><h3>الغلطة بتعلّم المشروع اللي بعده</h3><p>كل فشل يطلع منه درس وفحص. وأي مشروع جديد بيتسأل عنه قبل ما يعدّي نفس المرحلة.</p></div>
+<div><h3>جزء صغير كامل</h3><p>جزء واحد يمشي من المتطلبات للإطلاق قبل ما نبدأ اللي بعده.</p></div></div></section></div>
+<section class="page"><h2>هل فرق فعلًا؟</h2><p>جرّبنا نفس الـ 6 مهام بالـ skills ومن غيرها، والحكم كان agent تاني مايعرفش مين مين.</p>
+<ul><li>استيفاء المطلوب: 46 من 48 بالـ skills، و41 من 48 من غيرها.</li><li>الإجابة المفضّلة: 3 مقابل 3.</li><li>أول جولة كانت أضعف: الإجابات طلعت أطول، واتفضّلت في مهمة واحدة من 6. بعدها قصّرنا الـ skills وأعدنا التجربة.</li></ul>
+<p>دي تجربة صغيرة على نفس المهام، وماقاستش الفايدة على مشروع طويل. فاعتبرها مؤشر، مش إثبات.</p></section>
+
+<section class="page"><h2>إنت فين دلوقتي؟</h2><div class="failures"><div class="choices" id="starts"></div><div class="answer" id="start" aria-live="polite"></div></div></section>
+<noscript><p class="page">الصفحة دي محتاجة JavaScript. نفس المعلومات موجودة في <a href="https://github.com/AbdallahSay/engineering-plugins">GitHub</a>.</p></noscript>
+</main>
+<footer class="page">مفتوح المصدر برخصة <a href="https://github.com/AbdallahSay/engineering-plugins/blob/main/LICENSE">MIT</a>. الموقع مابيجمعش أي بيانات.</footer>
+</body>
+</html>

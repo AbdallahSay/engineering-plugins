@@ -1,0 +1,13 @@
+{
+  "receives": {
+    "audience-insight": "start",
+    "message": "start",
+    "brand-kit": "start",
+    "released-facts": "publish",
+    "approved-posts": "publish",
+    "ad-results": "grow"
+  },
+  "delivers": {
+    "social-results": "read"
+  }
+}

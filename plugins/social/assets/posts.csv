@@ -1,0 +1,9 @@
+id,date,platform,format,read_on,reach,reach_nonfollowers,reach_followers,follows,topic,test,variant,paid
+R1,2026-11-01,instagram,reel,2026-11-08,410,120,290,1,oven,opening,question first,no
+R2,2026-11-04,instagram,reel,2026-11-11,380,95,285,0,oven,opening,result first,no
+R3,2026-11-07,instagram,reel,2026-11-14,520,210,310,2,oven,opening,question first,no
+R4,2026-11-10,instagram,reel,2026-11-17,1900,1600,300,9,oven,opening,result first,no
+R5,2026-11-13,instagram,reel,2026-11-20,450,130,320,1,oven,opening,question first,no
+R6,2026-11-16,instagram,reel,2026-11-23,610,300,310,3,oven,opening,result first,no
+R7,2026-11-19,instagram,reel,2026-11-26,390,90,300,0,oven,opening,question first,no
+R8,2026-11-22,instagram,reel,2026-11-29,700,420,280,3,oven,opening,result first,no

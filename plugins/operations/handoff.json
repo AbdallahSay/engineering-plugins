@@ -1,0 +1,13 @@
+{
+  "receives": {
+    "requirements": "cost-capacity",
+    "system-design": "server",
+    "threats": "server",
+    "schema": "deploy",
+    "release-verdict": "deploy"
+  },
+  "delivers": {
+    "released-facts": "deploy",
+    "incident": "incident"
+  }
+}

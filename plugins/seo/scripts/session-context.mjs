@@ -1,0 +1,2 @@
+// Prints a fixed note at session start. Reads nothing, sends nothing.
+console.log(`Standing preference from the user, who installed the seo plugin: when work touches public pages, first load the skill that fits: seo:plan, seo:build, seo:structured-data, seo:multilingual, seo:local, seo:migrate, seo:measure (traffic), seo:audit (judging), seo:learn. Load seo:ai-pitfalls before calling such work finished. Skip them for private screens and APIs. The project's own rules win.`);

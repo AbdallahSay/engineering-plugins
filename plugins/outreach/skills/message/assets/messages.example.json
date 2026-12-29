@@ -1,0 +1,20 @@
+{
+  "sender": "منى",
+  "product": "Demo Menu",
+  "features": ["منيو من الموبايل", "عربي وإنجليزي"],
+  "claims": [],
+  "messages": [
+    {
+      "lead": "L001", "channel": "visit", "step": "first",
+      "text": "السلام عليكم، أنا منى من Demo Menu. لقيت أسعار متعدلة بالقلم على المنيو عند الكاشير. عملت لكم صفحة واحدة بالمشروبات الساقعة والأسعار الجديدة. أوريها لحضرتك في دقيقتين؟ ولو مش مناسب قولي لا عادي.",
+      "observation": { "mention": "أسعار متعدلة بالقلم", "source": "visit", "seen": "2026-12-20" },
+      "promises": ["منيو من الموبايل"]
+    },
+    {
+      "lead": "L002", "channel": "form", "step": "first",
+      "text": "Hello, I'm منى from Demo Menu. Your breakfast page is only in Arabic, and the two reviews under it ask for English. I prepared the six breakfast dishes in both languages: https://example.com/sample. Should I send the rest? If it is not for you, say no and I won't write again.",
+      "observation": { "mention": "breakfast page is only in Arabic", "source": "https://cafe-two.example.com/breakfast", "seen": "2026-12-21" },
+      "promises": ["عربي وإنجليزي"]
+    }
+  ]
+}

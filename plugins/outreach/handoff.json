@@ -1,0 +1,14 @@
+{
+  "receives": {
+    "demand-decision": "target",
+    "released-facts": "message",
+    "message": "message",
+    "terms": "pilot",
+    "customer-signals": "partners"
+  },
+  "delivers": {
+    "interview-list": "find",
+    "customer-questions": "pipeline",
+    "won-customer": "pilot"
+  }
+}

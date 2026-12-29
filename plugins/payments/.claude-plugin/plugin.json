@@ -1,0 +1,8 @@
+{
+  "name": "payments",
+  "displayName": "Payments",
+  "version": "0.2.0",
+  "author": { "name": "Abdallah" },
+  "description": "Design, integrate, review and repair payment systems: state machine, idempotency, double-entry ledger, gateway webhooks (Stripe, Paymob, PayTabs, MyFatoorah and others), refunds, subscriptions, reconciliation, money incidents and PCI scope, with a catalogue of 50 mistakes AI makes in money code.",
+  "keywords": ["payments", "ledger", "webhooks", "idempotency", "reconciliation", "subscriptions", "paymob", "stripe", "pci"]
+}

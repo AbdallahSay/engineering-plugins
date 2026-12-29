@@ -1,0 +1,19 @@
+{
+  "receives": {
+    "requirements": "build",
+    "threats": "build",
+    "module-map": "build",
+    "api-contract": "build",
+    "page-map": "ssr",
+    "test-plan": "build",
+    "findings": "debug",
+    "screens": "build",
+    "brand-kit": "build",
+    "page-copy": "build",
+    "ad-notes": "build"
+  },
+  "delivers": {
+    "public-pages": "ssr",
+    "build-evidence": "build"
+  }
+}

@@ -1,0 +1,2 @@
+// SessionStart hook: tells Claude to use this plugin without being asked. Prints a fixed text; reads and sends nothing.
+console.log(`system-design plugin: load the matching skill before the work: requirements (unclear or new scope), design (services, data flow, queues, caches, scaling), capacity (will it carry the load), reliability (what if a part fails), review (judge a design), learn. Before calling a design done: ai-pitfalls. Structure inside one codebase: architecture plugin. Skip for typos, styling and simple fixes. The project's own rules win.`);

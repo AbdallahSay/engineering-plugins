@@ -1,0 +1,614 @@
+{
+  "envelope": [
+    "Item",
+    "From",
+    "To",
+    "Date",
+    "Relies on",
+    "Facts",
+    "Assumptions",
+    "Not checked",
+    "Open questions",
+    "Files"
+  ],
+  "items": {
+    "interview-list": {
+      "from": [
+        "outreach"
+      ],
+      "to": [
+        "product"
+      ],
+      "fields": [
+        "Who",
+        "Why they fit",
+        "Source"
+      ]
+    },
+    "demand-decision": {
+      "from": [
+        "product"
+      ],
+      "to": [
+        "system-design",
+        "marketing",
+        "outreach"
+      ],
+      "fields": [
+        "Decision",
+        "Customer",
+        "Problem",
+        "Evidence",
+        "Riskiest assumption",
+        "Stop limit",
+        "Price",
+        "First slice"
+      ]
+    },
+    "requirements": {
+      "from": [
+        "system-design"
+      ],
+      "to": [
+        "architecture",
+        "database",
+        "backend",
+        "frontend",
+        "seo",
+        "testing",
+        "app-security",
+        "payments",
+        "operations",
+        "ui-ux"
+      ],
+      "fields": [
+        "In scope",
+        "Out of scope",
+        "Requirements with IDs",
+        "Rules",
+        "Numbers and origin"
+      ]
+    },
+    "system-design": {
+      "from": [
+        "system-design"
+      ],
+      "to": [
+        "architecture",
+        "database",
+        "backend",
+        "operations",
+        "testing",
+        "app-security"
+      ],
+      "fields": [
+        "Parts",
+        "Data owners",
+        "Failure behaviour",
+        "Decisions"
+      ]
+    },
+    "threats": {
+      "from": [
+        "app-security"
+      ],
+      "to": [
+        "backend",
+        "frontend",
+        "operations",
+        "testing",
+        "full-review"
+      ],
+      "fields": [
+        "Threats",
+        "Controls",
+        "Abuse tests",
+        "Accepted risks"
+      ]
+    },
+    "module-map": {
+      "from": [
+        "architecture"
+      ],
+      "to": [
+        "backend",
+        "frontend",
+        "testing"
+      ],
+      "fields": [
+        "Modules",
+        "Allowed dependencies",
+        "Automatic checks"
+      ]
+    },
+    "schema": {
+      "from": [
+        "database"
+      ],
+      "to": [
+        "backend",
+        "testing",
+        "operations"
+      ],
+      "fields": [
+        "Tables and constraints",
+        "Migration order",
+        "Rollback",
+        "Isolation needs"
+      ]
+    },
+    "money-design": {
+      "from": [
+        "payments"
+      ],
+      "to": [
+        "backend",
+        "database",
+        "testing",
+        "business"
+      ],
+      "fields": [
+        "States",
+        "Invariants",
+        "Provider facts",
+        "Failure cases"
+      ]
+    },
+    "api-contract": {
+      "from": [
+        "backend"
+      ],
+      "to": [
+        "frontend",
+        "testing"
+      ],
+      "fields": [
+        "Operations",
+        "Errors",
+        "Limits",
+        "Compatibility"
+      ]
+    },
+    "screens": {
+      "from": [
+        "ui-ux"
+      ],
+      "to": [
+        "frontend",
+        "testing",
+        "full-review",
+        "content-creation"
+      ],
+      "fields": [
+        "Main flows",
+        "Screens and states",
+        "Components and tokens",
+        "Worst-case content",
+        "Signature moment, or why none",
+        "Shown at sizes and languages",
+        "Approved by the user"
+      ]
+    },
+    "brand-kit": {
+      "from": [
+        "ui-ux"
+      ],
+      "to": [
+        "frontend",
+        "marketing",
+        "content-creation",
+        "social"
+      ],
+      "fields": [
+        "Colours with contrast",
+        "Fonts and licences",
+        "Logo and images with rights",
+        "Voice",
+        "Do not use"
+      ]
+    },
+    "page-map": {
+      "from": [
+        "seo"
+      ],
+      "to": [
+        "frontend",
+        "backend",
+        "marketing",
+        "ui-ux",
+        "content-creation"
+      ],
+      "fields": [
+        "Addresses",
+        "Purpose of each page",
+        "Indexing",
+        "Structured data",
+        "Languages"
+      ]
+    },
+    "page-copy": {
+      "from": [
+        "content-creation"
+      ],
+      "to": [
+        "ui-ux",
+        "frontend",
+        "seo"
+      ],
+      "fields": [
+        "Page and its one purpose",
+        "Text for each place and language",
+        "Facts and sources",
+        "Search question it answers",
+        "Length limits kept",
+        "Read by a person"
+      ]
+    },
+    "public-pages": {
+      "from": [
+        "frontend"
+      ],
+      "to": [
+        "seo",
+        "testing"
+      ],
+      "fields": [
+        "Addresses",
+        "States",
+        "Rendering",
+        "Known gaps"
+      ]
+    },
+    "test-plan": {
+      "from": [
+        "testing"
+      ],
+      "to": [
+        "backend",
+        "frontend",
+        "database",
+        "full-review"
+      ],
+      "fields": [
+        "Requirement to test",
+        "Level",
+        "Data",
+        "Not covered"
+      ]
+    },
+    "build-evidence": {
+      "from": [
+        "backend",
+        "frontend",
+        "database"
+      ],
+      "to": [
+        "testing",
+        "full-review"
+      ],
+      "fields": [
+        "Version",
+        "What changed",
+        "Commands and results",
+        "New settings",
+        "Known gaps"
+      ]
+    },
+    "findings": {
+      "from": [
+        "full-review"
+      ],
+      "to": [
+        "backend",
+        "frontend",
+        "database",
+        "testing",
+        "app-security",
+        "ui-ux"
+      ],
+      "fields": [
+        "Finding",
+        "Evidence",
+        "Stage of the cause",
+        "Fix check"
+      ]
+    },
+    "release-verdict": {
+      "from": [
+        "full-review"
+      ],
+      "to": [
+        "operations"
+      ],
+      "fields": [
+        "Verdict",
+        "Version",
+        "Conditions",
+        "Rollback"
+      ]
+    },
+    "released-facts": {
+      "from": [
+        "operations"
+      ],
+      "to": [
+        "marketing",
+        "content-creation",
+        "outreach",
+        "customer-success",
+        "business",
+        "social",
+        "paid-media"
+      ],
+      "fields": [
+        "Version",
+        "Address",
+        "What works now",
+        "What is not available",
+        "Checked from outside"
+      ]
+    },
+    "message": {
+      "from": [
+        "marketing"
+      ],
+      "to": [
+        "outreach",
+        "seo",
+        "customer-success",
+        "content-creation",
+        "social"
+      ],
+      "fields": [
+        "Audience",
+        "Promise",
+        "Proof",
+        "Words to avoid"
+      ]
+    },
+    "content-brief": {
+      "from": [
+        "marketing"
+      ],
+      "to": [
+        "content-creation"
+      ],
+      "fields": [
+        "Audience",
+        "Platform and format",
+        "Goal and action",
+        "Message and proof",
+        "Language and dialect",
+        "Must not say",
+        "Due date"
+      ]
+    },
+    "content-pack": {
+      "from": [
+        "content-creation"
+      ],
+      "to": [
+        "marketing",
+        "paid-media"
+      ],
+      "fields": [
+        "Pieces and versions",
+        "Claims and sources",
+        "Rights and AI labels",
+        "Checks and results",
+        "Needs from the user"
+      ]
+    },
+    "customer-questions": {
+      "from": [
+        "outreach"
+      ],
+      "to": [
+        "product",
+        "marketing"
+      ],
+      "fields": [
+        "Question or objection",
+        "How often",
+        "From whom",
+        "Exact words"
+      ]
+    },
+    "won-customer": {
+      "from": [
+        "outreach"
+      ],
+      "to": [
+        "business",
+        "customer-success"
+      ],
+      "fields": [
+        "Customer",
+        "What was promised",
+        "Price said",
+        "Contact and channel",
+        "Success measure",
+        "Dates"
+      ]
+    },
+    "terms": {
+      "from": [
+        "business"
+      ],
+      "to": [
+        "customer-success",
+        "outreach"
+      ],
+      "fields": [
+        "Scope",
+        "Exclusions",
+        "Price and dates",
+        "Ending",
+        "Status of signature"
+      ]
+    },
+    "incident": {
+      "from": [
+        "operations"
+      ],
+      "to": [
+        "customer-success",
+        "backend",
+        "full-review"
+      ],
+      "fields": [
+        "Start and end",
+        "Who was affected",
+        "What is known",
+        "What is not known",
+        "Next update"
+      ]
+    },
+    "customer-signals": {
+      "from": [
+        "customer-success"
+      ],
+      "to": [
+        "product",
+        "marketing",
+        "outreach",
+        "backend",
+        "ui-ux"
+      ],
+      "fields": [
+        "Signal",
+        "How many of how many",
+        "Example",
+        "Consent to use publicly"
+      ]
+    },
+    "audience-insight": {
+      "from": [
+        "marketing"
+      ],
+      "to": [
+        "content-creation",
+        "social",
+        "ui-ux",
+        "seo",
+        "paid-media"
+      ],
+      "fields": [
+        "Who uses it and who decides",
+        "Their words and searches",
+        "What they do now and complain about",
+        "How they want to see it",
+        "What makes them stop",
+        "Where they are",
+        "Sources and dates"
+      ]
+    },
+    "approved-posts": {
+      "from": [
+        "marketing"
+      ],
+      "to": [
+        "social"
+      ],
+      "fields": [
+        "Exact version and files",
+        "Account and platform",
+        "Date and time",
+        "Who approved and when",
+        "Claims and rights checked",
+        "Stop rule"
+      ]
+    },
+    "social-results": {
+      "from": [
+        "social"
+      ],
+      "to": [
+        "marketing",
+        "content-creation",
+        "product",
+        "paid-media"
+      ],
+      "fields": [
+        "Account and period",
+        "Numbers and where read",
+        "What was tested",
+        "What we learned and how sure",
+        "Questions people asked",
+        "Next test"
+      ]
+    },
+    "ad-brief": {
+      "from": [
+        "marketing"
+      ],
+      "to": [
+        "paid-media"
+      ],
+      "fields": [
+        "Why paid, and why now",
+        "Goal and what one result is worth",
+        "Audience, country and language",
+        "Offer and proof",
+        "Page or chat it leads to",
+        "Money limit and stop rule",
+        "What already worked unpaid"
+      ]
+    },
+    "ad-notes": {
+      "from": [
+        "paid-media"
+      ],
+      "to": [
+        "marketing",
+        "content-creation",
+        "frontend",
+        "product"
+      ],
+      "fields": [
+        "Piece or page",
+        "What will make it fail",
+        "Evidence or judgement",
+        "Fix asked for",
+        "Stops spending or not",
+        "Who fixes it"
+      ]
+    },
+    "ad-results": {
+      "from": [
+        "paid-media"
+      ],
+      "to": [
+        "marketing",
+        "content-creation",
+        "social",
+        "business"
+      ],
+      "fields": [
+        "Account and period",
+        "Spent and results",
+        "What was tested",
+        "What we learned and how sure",
+        "Stopped, kept or changed",
+        "Next test"
+      ]
+    },
+    "design-notes": {
+      "from": [
+        "marketing",
+        "content-creation",
+        "paid-media"
+      ],
+      "to": [
+        "ui-ux"
+      ],
+      "fields": [
+        "Screen or product view",
+        "What the customer wanted to see",
+        "What they see now",
+        "Evidence or judgement",
+        "Work held until fixed"
+      ]
+    }
+  }
+}

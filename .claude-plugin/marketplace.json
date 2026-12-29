@@ -1,0 +1,114 @@
+{
+  "name": "engineering-plugins",
+  "description": "Twenty-one Claude Code plugins that take a product from idea to customers: discovery, design, build, review, marketing, sales and operations.",
+  "owner": {
+    "name": "Abdallah"
+  },
+  "plugins": [
+    {
+      "name": "approach",
+      "source": "./plugins/approach",
+      "description": "Leads the work through eight stages with evidence gates, ordered tasks and returns to the cause."
+    },
+    {
+      "name": "product",
+      "source": "./plugins/product",
+      "description": "Problem discovery, interviews, market research, pricing, experiments and the decision to build, change or stop."
+    },
+    {
+      "name": "system-design",
+      "source": "./plugins/system-design",
+      "description": "Functional and non-functional requirements, capacity estimates, architecture design, design review and a curated learning library."
+    },
+    {
+      "name": "architecture",
+      "source": "./plugins/architecture",
+      "description": "Choosing, structuring, enforcing and evolving the architecture inside a codebase."
+    },
+    {
+      "name": "ui-ux",
+      "source": "./plugins/ui-ux",
+      "description": "Leads the design: ideas, flows, visual design, motion, brand basics and judging the rendered result."
+    },
+    {
+      "name": "app-security",
+      "source": "./plugins/app-security",
+      "description": "Threat modelling, secure server code, user-interface vulnerabilities, security review with abuse tests, and a curated learning library."
+    },
+    {
+      "name": "payments",
+      "source": "./plugins/payments",
+      "description": "Payment system design, gateway integration, ledger, webhooks, reconciliation and money-safety review."
+    },
+    {
+      "name": "backend",
+      "source": "./plugins/backend",
+      "description": "Server code: endpoints, concurrency, jobs, integrations, caching and production diagnosis."
+    },
+    {
+      "name": "frontend",
+      "source": "./plugins/frontend",
+      "description": "Browser apps: components, forms, SSR, performance, accessibility and right-to-left languages."
+    },
+    {
+      "name": "database",
+      "source": "./plugins/database",
+      "description": "Schema design, safe migrations, queries, indexes, locking and multi-tenant data."
+    },
+    {
+      "name": "testing",
+      "source": "./plugins/testing",
+      "description": "What to test at which level, and tests that catch real defects."
+    },
+    {
+      "name": "seo",
+      "source": "./plugins/seo",
+      "description": "Technical SEO, structured data, Arabic and multilingual search, local business and audits."
+    },
+    {
+      "name": "full-review",
+      "source": "./plugins/full-review",
+      "description": "Complete review before merge or release, with blind spots and go or no-go."
+    },
+    {
+      "name": "marketing",
+      "source": "./plugins/marketing",
+      "description": "Message, launch plan, channels, calendar, ads and measurement."
+    },
+    {
+      "name": "content-creation",
+      "source": "./plugins/content-creation",
+      "description": "Posts, images, videos and voice made with free tools, in Arabic and English."
+    },
+    {
+      "name": "social",
+      "source": "./plugins/social",
+      "description": "Runs social pages from empty: set-up, approved queue, results, and what reaches new people."
+    },
+    {
+      "name": "paid-media",
+      "source": "./plugins/paid-media",
+      "description": "Meta and Google ads: checks the piece and page first, sets up drafts, tests, reads results, stops waste."
+    },
+    {
+      "name": "outreach",
+      "source": "./plugins/outreach",
+      "description": "Finding fitting businesses and contacting them one by one, with approval."
+    },
+    {
+      "name": "business",
+      "source": "./plugins/business",
+      "description": "Offers, agreements, policies, invoices and collecting payment, as drafts for professionals."
+    },
+    {
+      "name": "customer-success",
+      "source": "./plugins/customer-success",
+      "description": "Onboarding, support, health, renewal and referrals."
+    },
+    {
+      "name": "operations",
+      "source": "./plugins/operations",
+      "description": "Deployment, monitoring, backup, incidents and cost for small teams."
+    }
+  ]
+}

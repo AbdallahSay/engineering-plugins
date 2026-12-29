@@ -1,0 +1,2 @@
+// SessionStart hook: tells Claude when to use this plugin. Prints a fixed text; reads and sends nothing.
+console.log(`The user installed the product plugin. Before discussing whether an idea, market, price, customer need or first release is worth it, load the matching product skill; start with product:frame-idea, and use product:decide for build, change or stop. After release: product:learn-from-usage. Never invent customers, interviews or numbers. Skip it for coding tasks whose purpose is already decided. The project's own rules win.`);

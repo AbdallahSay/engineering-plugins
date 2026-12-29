@@ -1,0 +1,36 @@
+{
+  "stop_rule": "The owner or the shop manager may stop at any time. Stops by itself after a public complaint about safety, or bad news that makes a cheerful post wrong.",
+  "accounts": {
+    "ig": { "platform": "instagram", "handle": "@example_bakery", "url": "https://www.instagram.com/example_bakery/", "confirmed": "2027-01-04" }
+  },
+  "posts": [
+    {
+      "id": "P1",
+      "account": "ig",
+      "platform": "instagram",
+      "format": "image",
+      "when": "2027-01-11T18:00",
+      "timezone": "Africa/Cairo",
+      "text": "علبة فيها ١٢ بسكوتة تمر بـ ١٨٠ جنيه.\nلو طلبت قبل ٢ الضهر، توصلك المعادي في نفس اليوم.",
+      "files": ["example-box.png"],
+      "alt": "علبة بسكوت تمر مفتوحة على ترابيزة خشب",
+      "ai_label": "none",
+      "paid": "no",
+      "status": "draft"
+    },
+    {
+      "id": "P2",
+      "account": "ig",
+      "platform": "instagram",
+      "format": "reel",
+      "when": "2027-01-14T20:00",
+      "timezone": "Africa/Cairo",
+      "text": "الفرن ده بيطلّع ٤٠ علبة في اليوم. شوف أول واحدة وهي طالعة.",
+      "files": ["example-oven.mp4"],
+      "music": "none",
+      "ai_label": "none",
+      "paid": "no",
+      "status": "draft"
+    }
+  ]
+}

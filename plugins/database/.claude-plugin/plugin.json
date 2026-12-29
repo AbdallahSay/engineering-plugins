@@ -1,0 +1,9 @@
+{
+  "name": "database",
+  "displayName": "Database",
+  "version": "0.1.0",
+  "author": { "name": "Abdallah" },
+  "license": "MIT",
+  "description": "Design, change, query, tune, operate and repair relational databases without losing data or blocking users. SQL Server, PostgreSQL and EF Core first: constraints, Arabic text, tenants, zero-downtime migrations, plans, locking, restores, imports, and the mistakes AI assistants make with databases.",
+  "keywords": ["database", "sql-server", "postgresql", "ef-core", "migrations", "indexes", "deadlocks", "multi-tenant", "backup", "query-plan"]
+}

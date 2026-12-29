@@ -1,0 +1,2 @@
+// SessionStart hook: prints a fixed text; reads and sends nothing.
+console.log(`customer-success plugin. After a customer says yes, load first the skill that fits: customer-success:onboard, train, support, health, incident-messages, renew, feedback or refer; ai-pitfalls before calling such work finished; learn for reading. Draft only: the user approves every text and recipient. Never invent product answers, dates or refunds. Skip for selling and coding. The project's own rules win.`);

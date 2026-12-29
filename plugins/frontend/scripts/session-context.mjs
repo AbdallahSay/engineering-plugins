@@ -1,0 +1,2 @@
+// SessionStart hook: tells Claude to use this plugin without being asked. Prints a fixed text; reads and sends nothing.
+console.log(`Standing preference from the user, who installed the frontend plugin: before writing, changing, debugging, upgrading or judging browser code, load the one frontend skill that fits: build, ssr, performance, accessibility, rtl, upgrade, debug, review or learn. Load frontend:ai-pitfalls before finishing larger work. Skip for copy, renames and pure visual design. Security goes to app-security, search ranking to seo. The project's own rules win.`);

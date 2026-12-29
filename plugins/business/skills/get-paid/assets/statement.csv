@@ -1,0 +1,4 @@
+date,id,amount,currency,reference,payer
+2026-02-20,B-001,4400.00,EGP,INV-0001 February,Example Cafe
+2026-03-02,B-002,1200.00,EGP,transfer,مطعم المثال
+2026-03-03,B-003,-150.00,EGP,bank fee,

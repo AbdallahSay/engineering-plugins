@@ -1,0 +1,22 @@
+{
+  "receives": {
+    "demand-decision": "message",
+    "customer-signals": "message",
+    "released-facts": "plan",
+    "page-map": "measure",
+    "customer-questions": "reply",
+    "content-pack": "review",
+    "brand-kit": "brief",
+    "social-results": "reach",
+    "ad-results": "measure",
+    "ad-notes": "review"
+  },
+  "delivers": {
+    "message": "message",
+    "content-brief": "brief",
+    "audience-insight": "reach",
+    "approved-posts": "review",
+    "ad-brief": "ads",
+    "design-notes": "review"
+  }
+}

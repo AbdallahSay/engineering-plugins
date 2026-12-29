@@ -1,0 +1,12 @@
+{
+  "receives": {
+    "interview-list": "interview",
+    "customer-questions": "learn-from-usage",
+    "customer-signals": "learn-from-usage",
+    "social-results": "learn-from-usage",
+    "ad-notes": "price"
+  },
+  "delivers": {
+    "demand-decision": "decide"
+  }
+}

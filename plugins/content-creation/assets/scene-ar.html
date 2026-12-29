@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- Animated Arabic video scenes, 1080x1920. Render: render.mjs scene-ar.html --size 1080x1920 --video --out clip.mp4 --run
+     Move things only with CSS animations or the Web Animations API: the recorder steps through them frame by frame. Timers and videos are not recorded.
+     Text stays in the upper 65% because apps cover the bottom. Fonts: SIL Open Font License. -->
+<html lang="ar" dir="rtl" data-seconds="9">
+<meta charset="utf-8">
+<title>Scenes, Arabic</title>
+<style>
+  :root { --ink: #fdf7ea; --paper: #12312b; --mark: #f2b544; }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); color: var(--ink); font-family: "Cairo", "Noto Sans Arabic", "Noto Sans", "Segoe UI", Tahoma, sans-serif; }
+  /* --at: second the scene starts; --for: how long it stays */
+  .scene { position: absolute; inset: 0 0 auto; height: 1230px; padding: 200px 88px 40px; display: flex; flex-direction: column; justify-content: center; gap: 48px; opacity: 0; animation: stay calc(var(--for) * 1s) linear calc(var(--at) * 1s); }
+  @keyframes stay { from, to { opacity: 1 } }
+  .in { animation: rise .45s cubic-bezier(.2, .8, .2, 1) calc((var(--at) + var(--wait, 0)) * 1s) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(60px) } }
+  h1 { font-size: 124px; line-height: 1.35; text-wrap: balance; }
+  p { font-size: 60px; line-height: 1.6; }
+  b { color: var(--mark); }
+</style>
+<!-- The first scene shows its text at once: nothing may delay the hook. -->
+<section class="scene" style="--at: 0; --for: 3"><h1>{أول سطر: <b>الموقف</b>}</h1></section>
+<section class="scene" style="--at: 3; --for: 3"><h1 class="in">{اللي بيتغير}</h1><p class="in" style="--wait: .3">{تفصيلة واحدة}</p></section>
+<section class="scene" style="--at: 6; --for: 3"><h1 class="in">{خطوة واحدة}</h1><p class="in" style="--wait: .3"><bdi dir="ltr">example.com</bdi></p></section>
+</html>

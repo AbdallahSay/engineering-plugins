@@ -1,0 +1,22 @@
+{
+  "name": "paid-media",
+  "displayName": "Paid media",
+  "version": "0.1.0",
+  "author": {
+    "name": "Abdallah"
+  },
+  "license": "MIT",
+  "description": "Media buyer for Meta and Google ads. Reviews audience, hook, creative, offer, page and tracking before any money, and refuses to spend with precise notes when something will make the ad fail. Plans small budgets, prepares paused drafts, and reads results honestly. Nothing is created, switched on or paid without the owner's approval.",
+  "keywords": [
+    "ads",
+    "meta-ads",
+    "google-ads",
+    "whatsapp",
+    "performance-max",
+    "budget",
+    "preflight",
+    "arabic",
+    "tracking",
+    "paid-media"
+  ]
+}

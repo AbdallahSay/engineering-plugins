@@ -1,0 +1,8 @@
+{
+  "name": "backend",
+  "displayName": "Backend",
+  "version": "0.1.0",
+  "author": { "name": "Abdallah" },
+  "description": "Write, review and diagnose server application code: endpoints and errors, transactions and concurrency, background jobs, outgoing calls, caching, configuration, telemetry and performance. Controls for the mistakes AI makes in code that compiles.",
+  "keywords": ["backend", "api", "dotnet", "aspnetcore", "efcore", "concurrency", "background-jobs", "resilience", "caching", "opentelemetry"]
+}

@@ -1,0 +1,12 @@
+{
+  "receives": {
+    "requirements": "plan",
+    "message": "plan",
+    "public-pages": "audit",
+    "page-copy": "build",
+    "audience-insight": "plan"
+  },
+  "delivers": {
+    "page-map": "plan"
+  }
+}

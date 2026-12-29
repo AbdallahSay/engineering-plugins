@@ -1,0 +1,19 @@
+{
+  "receives": {
+    "released-facts": "write",
+    "content-brief": "ideas",
+    "brand-kit": "visual",
+    "page-map": "page-copy",
+    "screens": "page-copy",
+    "message": "page-copy",
+    "audience-insight": "ideas",
+    "social-results": "ideas",
+    "ad-results": "ideas",
+    "ad-notes": "edit"
+  },
+  "delivers": {
+    "content-pack": "edit",
+    "page-copy": "page-copy",
+    "design-notes": "ideas"
+  }
+}

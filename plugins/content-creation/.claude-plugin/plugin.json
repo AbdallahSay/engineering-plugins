@@ -1,0 +1,22 @@
+{
+  "name": "content-creation",
+  "displayName": "Content Creation",
+  "version": "0.1.0",
+  "author": {
+    "name": "Abdallah"
+  },
+  "license": "MIT",
+  "description": "Makes finished content for approval: posts, scripts, carousels, images, short captioned videos and voiceover, in English and in Arabic dialects. Works free on your own computer, traces every claim and licence, and never publishes.",
+  "keywords": [
+    "content-creation",
+    "copywriting",
+    "arabic",
+    "egyptian-arabic",
+    "short-video",
+    "captions",
+    "carousel",
+    "voiceover",
+    "ffmpeg",
+    "social-media"
+  ]
+}

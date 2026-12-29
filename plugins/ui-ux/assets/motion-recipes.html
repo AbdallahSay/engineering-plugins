@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Motion recipes</title>
+<!-- Original recipes of the ui-ux plugin, MIT. No dependencies. Each one works without its animation:
+     the end state is always the plain state, and motion is only added on the way to it.
+     Choose with skills/motion first: most changes on a tool need no motion. -->
+<style>
+:root {
+  --out: cubic-bezier(.2, .8, .2, 1);      /* things that arrive */
+  --move: cubic-bezier(.7, 0, .2, 1);      /* things already on screen that change place */
+  --side: 1;                               /* direction along the line: 1 left to right, -1 right to left */
+}
+[dir=rtl] { --side: -1; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 20px; max-width: 720px; font: 17px/1.6 "Segoe UI", system-ui, sans-serif; color: #1a1f1d; }
+h2 { font-size: 20px; margin: 32px 0 8px; }
+button { font: inherit; min-height: 44px; padding: 0 16px; border: 1px solid #66716d; border-radius: 8px; background: #fff; color: inherit; }
+
+/* 1. Press: the control answers at once, on every input. */
+.press { transition: scale 120ms var(--out); }
+.press:active { scale: .97; }
+
+/* 2. Menu: grows from the button that opened it; leaves faster than it came.
+      A closed menu is display:none, so it cannot be reached with Tab. */
+.menu-box { position: relative; width: max-content; }
+.menu { position: absolute; inset-block-start: calc(100% + 6px); inset-inline-start: 0; width: 200px; padding: 6px; background: #fff; border: 1px solid #66716d; border-radius: 10px; z-index: 2;
+  transform-origin: top left; opacity: 0; scale: .96; display: none;
+  transition: opacity 110ms var(--out), scale 110ms var(--out), display 110ms allow-discrete; }
+[dir=rtl] .menu { transform-origin: top right; }
+.menu.open { display: block; opacity: 1; scale: 1; transition-duration: 170ms; }
+@starting-style { .menu.open { opacity: 0; scale: .96; } }
+.menu button { display: block; width: 100%; border: 0; text-align: start; }
+
+/* 3. Row that leaves: it folds away, so the rows below close the gap in the same movement. */
+.rows { list-style: none; padding: 0; margin: 8px 0; }
+.rows li { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 200ms var(--move), opacity 140ms; }
+.rows li > div { overflow: hidden; min-height: 0; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ccd3d0; }
+.rows li.leaving { grid-template-rows: 0fr; opacity: 0; }
+
+/* 4. Chips that change order are moved by moveFrom() in the script. */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 8px 14px; background: #e6ecea; border-radius: 8px; }
+
+/* 5. Step forward and back: direction follows the reading direction. */
+.step { position: relative; overflow: hidden; border: 1px solid #ccd3d0; border-radius: 8px; padding: 14px; }
+.step p { margin: 0; }
+
+/* 6. Sheet that can be dragged away. The button does the same job without dragging. */
+.sheet { position: fixed; inset: auto 0 0; margin: 0 auto; width: 100%; max-width: 480px; padding: 8px 20px 24px; background: #17332f; color: #fff; border: 0; border-radius: 16px 16px 0 0; touch-action: none; translate: 0 0; }
+.sheet::before { content: ""; display: block; width: 40px; height: 4px; border-radius: 2px; background: #8fa8a3; margin: 4px auto 12px; }
+.sheet button { background: none; color: inherit; border-color: currentColor; }
+
+/* 7. Reading progress, only where the browser can tie motion to scrolling. Elsewhere there is no bar. */
+.progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  .progress { display: block; position: fixed; inset: 0 0 auto; height: 3px; background: #17605a; transform-origin: left; animation: grow linear both; animation-timeline: scroll(root); }
+  [dir=rtl] .progress { transform-origin: right; }
+  @keyframes grow { from { scale: 0 1; } to { scale: 1 1; } }
+}
+main::after { content: ""; display: block; height: 60vh; }
+
+/* Reduced motion: nothing travels or grows. A short fade still says "this changed". Last, so that it wins. */
+@media (prefers-reduced-motion: reduce) {
+  .press:active { scale: 1; opacity: .7; }
+  .menu, .menu.open { scale: 1; }
+  @starting-style { .menu.open { scale: 1; } }
+  .rows li { transition: opacity 120ms; }
+  .progress { display: none; }
+}
+</style>
+<body><div class="progress"></div><main>
+<button class="press" id="dir">Change direction</button>
+
+<h2>1, 2. Press and menu</h2>
+<div class="menu-box"><button class="press" id="menu-btn" aria-expanded="false" aria-controls="menu">Sort dishes</button>
+  <div class="menu" id="menu"><button>By price</button><button>By name</button></div></div>
+
+<h2>3. Row that leaves</h2>
+<ul class="rows"><li><div>Lentil soup <button class="leave" aria-label="Remove lentil soup">Remove</button></div></li><li><div>Baked rice <button class="leave" aria-label="Remove baked rice">Remove</button></div></li><li><div>Green salad <button class="leave" aria-label="Remove green salad">Remove</button></div></li></ul>
+
+<h2>4. Same things, new order</h2>
+<p><button class="press" id="shuffle">Reverse order</button></p>
+<div class="chips"><span class="chip">Bread</span><span class="chip">Baked rice</span><span class="chip">Soup</span><span class="chip">Green salad</span></div>
+
+<h2>5. Forward and back</h2>
+<div class="step" aria-live="polite"><p>Step 1 of 3</p></div>
+<p><button class="press" id="back">Back</button> <button class="press" id="next">Next</button></p>
+
+<h2>6. Sheet</h2>
+<button class="press" id="open-sheet">Dish details</button>
+<dialog class="sheet" id="sheet" aria-label="Dish details"><p>Baked rice with milk and cream, in a clay dish.</p><button id="close-sheet">Close</button></dialog>
+</main>
+<script>
+const $ = q => document.querySelector(q);
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;   // read each time: it can change while the page is open
+
+// Position of a spring from 0 to 1 after t seconds. stiffness: how fast; ratio: 1 has no overshoot; v0: speed at release, in distances per second.
+function spring(t, { stiffness = 260, ratio = 1, v0 = 0 } = {}) {
+  const w = Math.sqrt(stiffness);
+  if (ratio >= 1) return 1 - Math.exp(-w * t) * (1 + (w - v0) * t);
+  const d = w * Math.sqrt(1 - ratio * ratio);
+  return 1 - Math.exp(-ratio * w * t) * (Math.cos(d * t) + ((ratio * w - v0) / d) * Math.sin(d * t));
+}
+// The same spring as text for CSS or element.animate(). Returns the easing and how long it takes to settle, in ms.
+function springToLinear(o) {
+  let end = .1; while (end < 1.2 && [0, .03, .06].some(x => Math.abs(1 - spring(end + x, o)) > .004)) end += .02;
+  const n = 28, p = Array.from({ length: n + 1 }, (_, i) => (i === n ? 1 : +spring(end * i / n, o).toFixed(4)));
+  return { easing: `linear(${p.join(', ')})`, duration: Math.round(end * 1000) };
+}
+
+$('#dir').onclick = () => { document.documentElement.dir = document.documentElement.dir === 'rtl' ? 'ltr' : 'rtl'; };
+
+// 2
+const setMenu = on => { $('#menu').classList.toggle('open', on); $('#menu-btn').setAttribute('aria-expanded', on); };
+$('#menu-btn').onclick = () => setMenu(!$('#menu').classList.contains('open'));
+$('.menu-box').addEventListener('keydown', e => { if (e.key === 'Escape') { setMenu(false); $('#menu-btn').focus(); } });
+document.addEventListener('click', e => { if (!e.target.closest('.menu-box')) setMenu(false); });
+
+// 3. Remove from the data at once; the picture follows. Focus goes to the next row, never to nowhere.
+$('.rows').onclick = e => {
+  const li = e.target.closest('.leave')?.closest('li'); if (!li || li.inert) return;
+  ((li.nextElementSibling ?? li.previousElementSibling)?.querySelector('button') ?? $('#shuffle')).focus();
+  li.inert = true; li.classList.add('leaving');
+  Promise.allSettled(li.getAnimations().map(a => a.finished)).then(() => li.remove());   // no animation: removed at once
+};
+
+// 4. Change the order first, then play each item from where it was. Works again in the middle of a movement.
+function moveFrom(items, change) {
+  const was = new Map(items.map(el => [el, el.getBoundingClientRect()]));
+  items.forEach(el => el.getAnimations().forEach(a => a.cancel()));
+  change();
+  if (calm()) return;
+  for (const el of items) {
+    const a = was.get(el), b = el.getBoundingClientRect(), x = a.left - b.left, y = a.top - b.top;
+    if (x || y) el.animate([{ translate: `${x}px ${y}px` }, { translate: '0 0' }], { duration: 260, easing: 'cubic-bezier(.7,0,.2,1)' });
+  }
+}
+$('#shuffle').onclick = () => { const box = $('.chips'); moveFrom([...box.children], () => [...box.children].reverse().forEach(c => box.append(c))); };
+
+// 5. dir: 1 forward, -1 back. The new step comes from the side the reader is heading to.
+let step = 1;
+function go(dir) {
+  const next = step + dir; if (next < 1 || next > 3) return; step = next;
+  const p = $('.step p'); p.textContent = `Step ${step} of 3`;
+  const side = Number(getComputedStyle(p).getPropertyValue('--side')) * dir;
+  p.getAnimations().forEach(a => a.cancel());
+  p.animate(calm() ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, translate: `${24 * side}px 0` }, { opacity: 1, translate: '0 0' }], { duration: calm() ? 120 : 200, easing: 'cubic-bezier(.2,.8,.2,1)' });
+}
+$('#next').onclick = () => go(1); $('#back').onclick = () => go(-1);
+
+// 6. The sheet follows the finger, then finishes with the speed it was given.
+const sheet = $('#sheet'); let drag = null, closing = false;
+const height = () => sheet.getBoundingClientRect().height;
+const at = () => new DOMMatrix(getComputedStyle(sheet).transform).m42 + (parseFloat(getComputedStyle(sheet).translate.split(' ')[1]) || 0);
+function settle(to, speed = 0) {                         // speed in px per ms, downwards positive
+  const from = at(), way = to - from; sheet.getAnimations().forEach(a => a.cancel()); sheet.style.translate = `0 ${to}px`;
+  if (calm() || Math.abs(way) < 1) return Promise.resolve();
+  const v0 = Math.max(-20, Math.min(20, speed * 1000 / way)), s = springToLinear({ stiffness: 420, ratio: speed && to === 0 ? .85 : 1, v0 });
+  return sheet.animate([{ translate: `0 ${from}px` }, { translate: `0 ${to}px` }], s).finished;
+}
+$('#open-sheet').onclick = () => { closing = false; sheet.showModal(); sheet.style.translate = `0 ${calm() ? 0 : height()}px`; settle(0); };
+async function close(speed = 0) { if (closing) return; closing = true; try { await settle(height(), speed); if (closing) sheet.close(); } catch { /* interrupted: the new movement decides */ } }
+$('#close-sheet').onclick = () => close();
+sheet.addEventListener('cancel', e => { e.preventDefault(); close(); });
+sheet.addEventListener('close', () => { closing = false; $('#open-sheet').focus(); });
+sheet.addEventListener('pointerdown', e => { if (e.target.closest('button') || !e.isPrimary) return; closing = false; const y = at(); sheet.getAnimations().forEach(a => a.cancel()); sheet.style.translate = `0 ${y}px`; drag = { id: e.pointerId, start: e.clientY - y, pts: [[e.timeStamp, e.clientY]] }; sheet.setPointerCapture(e.pointerId); });
+sheet.addEventListener('pointermove', e => { if (drag?.id !== e.pointerId) return; const y = e.clientY - drag.start; sheet.style.translate = `0 ${y < 0 ? -Math.sqrt(-y) : y}px`; drag.pts = [...drag.pts, [e.timeStamp, e.clientY]].filter(p => e.timeStamp - p[0] < 80); });
+function release(e, cancelled) {
+  if (drag?.id !== e.pointerId) return;
+  const first = drag.pts[0], last = drag.pts.at(-1), rest = e.timeStamp - last[0] > 50, v = cancelled || rest || last[0] === first[0] ? 0 : (last[1] - first[1]) / (last[0] - first[0]); drag = null;
+  const lands = at() + v * 160;                          // where it is heading decides, not only where it is
+  if (!cancelled && v > -.1 && lands > height() / 2) close(v); else settle(0, v);
+}
+sheet.addEventListener('pointerup', e => release(e)); sheet.addEventListener('pointercancel', e => release(e, true));
+</script>
+</body></html>

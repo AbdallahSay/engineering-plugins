@@ -1,0 +1,9 @@
+{
+  "name": "operations",
+  "displayName": "Operations",
+  "version": "0.1.0",
+  "author": { "name": "Abdallah" },
+  "license": "MIT",
+  "description": "Put a system into production and keep it running with a very small team: repeatable releases with a way back, Linux servers, CI/CD, monitoring, backups that were restored, incidents, capacity and cost. Controls for the mistakes AI makes on running systems.",
+  "keywords": ["operations", "devops", "deployment", "systemd", "nginx", "docker", "github-actions", "monitoring", "backup", "incident"]
+}

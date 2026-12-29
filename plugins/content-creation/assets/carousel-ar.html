@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- Arabic carousel, 1080x1350 per slide. One idea per slide; delete slides you do not need. For English change lang, dir and the first font. Fonts: SIL Open Font License; nothing is loaded from the internet. -->
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<title>Carousel, Arabic</title>
+<style>
+  :root { --ink: #14213d; --paper: #ffffff; --mark: #0f766e; --quiet: #55607a; }
+  * { box-sizing: border-box; margin: 0; }
+  body { counter-reset: n; font-family: "Cairo", "Noto Sans Arabic", "Noto Sans", "Segoe UI", Tahoma, sans-serif; }
+  .slide { counter-increment: n; width: 1080px; height: 1350px; padding: 100px 88px; background: var(--paper); color: var(--ink); display: flex; flex-direction: column; justify-content: center; gap: 44px; position: relative; }
+  .slide:first-of-type, .slide:last-of-type { background: var(--ink); color: var(--paper); }
+  .slide::after { content: counter(n); position: absolute; inset-block-end: 72px; inset-inline-end: 88px; font-size: 36px; opacity: .7; }
+  h1 { font-size: 112px; line-height: 1.35; text-wrap: balance; }
+  h2 { font-size: 76px; line-height: 1.4; text-wrap: balance; }
+  p { font-size: 48px; line-height: 1.7; }
+  figure img { display: block; width: 100%; max-height: 620px; object-fit: contain; }
+  .note { font-size: 32px; color: var(--quiet); }
+</style>
+<section class="slide"><h1>{وعد واحد يوفي بيه الكاروسيل}</h1></section>
+<section class="slide"><h2>{الموقف زي ما العميل بيوصفه}</h2><p>{تفصيلة واحدة ملموسة}</p></section>
+<section class="slide"><h2>{إيه اللي بيتغير}</h2><p>{إزاي، في جملة أو اتنين}</p><p class="note">{صورة توضيحية وليست شاشة حقيقية، لو ده اللي معروض}</p></section>
+<section class="slide"><h2>{خطوة واحدة}</h2><p><bdi dir="ltr">example.com</bdi></p></section>
+</html>

@@ -1,0 +1,84 @@
+{
+  "checked": "2026-12-28",
+  "maxAgeDays": 90,
+  "note": "kind: hard = the platform refuses more; advice = the platform's own recommendation, longer text may be cut. basis: official = read on the platform's own page on the checked date; judgement = our experience, no source. Characters are counted one by one, spaces included.",
+  "placements": {
+    "facebook-feed": {
+      "platform": "meta", "ratios": ["4:5"], "minWidth": 600, "safe": null,
+      "text": { "primary": { "max": 150, "kind": "advice" }, "headline": { "max": 27, "kind": "advice" } },
+      "basis": "official", "source": "https://www.facebook.com/business/ads-guide/update/image",
+      "note": "The page advises 50 to 150 characters and a 4:5 picture. 1:1 is still accepted in many places: look at the preview."
+    },
+    "instagram-story": {
+      "platform": "meta", "ratios": ["9:16"], "minWidth": 500, "safe": { "top": 14, "bottom": 35, "side": 6 },
+      "text": { "primary": { "max": 125, "kind": "advice" } },
+      "basis": "official", "source": "https://www.facebook.com/business/ads-guide/update/image/instagram-story"
+    },
+    "instagram-reels": {
+      "platform": "meta", "ratios": ["9:16"], "minWidth": 500, "safe": { "top": 14, "bottom": 35, "side": 6 },
+      "text": { "primary": { "max": 44, "kind": "advice" } },
+      "basis": "official", "source": "https://www.facebook.com/business/ads-guide/update/image/instagram-reels",
+      "note": "With a disclaimer, Meta asks for the bottom 40% to stay free: https://www.facebook.com/business/help/980593475366490"
+    },
+    "google-search": {
+      "platform": "google", "ratios": [], "safe": null,
+      "text": {
+        "headline": { "max": 30, "kind": "hard", "count": [3, 15] },
+        "description": { "max": 90, "kind": "hard", "count": [2, 4] },
+        "path": { "max": 15, "kind": "hard", "count": [0, 2] },
+        "sitelink": { "max": 25, "kind": "hard" }
+      },
+      "basis": "official", "source": "https://support.google.com/google-ads/answer/7684791",
+      "note": "Sitelinks: https://support.google.com/google-ads/answer/2375416"
+    },
+    "google-pmax": {
+      "platform": "google", "ratios": ["1.91:1", "1:1", "4:5"], "minWidth": 300, "safe": null,
+      "text": {
+        "headline": { "max": 30, "kind": "hard", "count": [3, 15] },
+        "long_headline": { "max": 90, "kind": "hard", "count": [1, 5] },
+        "description": { "max": 90, "kind": "hard", "count": [2, 5] },
+        "business_name": { "max": 25, "kind": "hard", "count": [1, 1] },
+        "sitelink": { "max": 25, "kind": "hard" }
+      },
+      "basis": "official", "source": "https://support.google.com/google-ads/answer/17091269"
+    },
+    "google-demand-gen": {
+      "platform": "google", "ratios": ["1.91:1", "1:1", "4:5", "16:9", "9:16"], "minWidth": 300, "safe": null,
+      "text": {
+        "headline": { "max": 40, "kind": "hard", "count": [1, 5] },
+        "description": { "max": 90, "kind": "hard", "count": [1, 5] },
+        "business_name": { "max": 25, "kind": "hard", "count": [1, 1] }
+      },
+      "basis": "official", "source": "https://support.google.com/google-ads/answer/17091672"
+    }
+  },
+  "spending": {
+    "meta": { "dayFactor": 1.75, "weekFactor": 7, "basis": "official", "source": "https://www.facebook.com/business/help/190490051321426", "note": "One day can cost 175% of the daily budget (210% with budget sharing between ad sets); a week from Sunday to Saturday at most 7 times (8.4 with sharing)." },
+    "google": { "dayFactor": 2, "monthFactor": 30.4, "basis": "official", "source": "https://support.google.com/google-ads/answer/10486637", "note": "One day can cost twice the average daily budget; a month at most 30.4 times. Some pay-for-conversion campaigns have no daily limit." }
+  },
+  "learning": {
+    "meta": { "results": 50, "days": 7, "basis": "official", "source": "https://www.facebook.com/business/help/112167992830700" },
+    "google": { "days": 14, "basis": "official", "source": "https://support.google.com/google-ads/answer/10970825", "note": "Judge over two conversion cycles or two weeks, whichever is longer. The page gives no minimum number of conversions." }
+  },
+  "tax": {
+    "EG": { "meta": "VAT added since 2024-11-01 when no tax number and UIN are on the account", "google": "14% VAT since 2024-07-01 when no valid TRN and UIN are on the account", "basis": "official", "source": "https://www.facebook.com/business/help/133076073434794", "source2": "https://support.google.com/google-ads/answer/2375370" },
+    "SA": { "meta": "VAT added since 2019-09-01 when no tax number is on the account", "google": "not verified: the page was too long to read to this country", "basis": "official", "source": "https://www.facebook.com/business/help/133076073434794" },
+    "AE": { "meta": "VAT added since 2019-08-01 when no TRN is on the account", "google": "not verified", "basis": "official", "source": "https://www.facebook.com/business/help/133076073434794" },
+    "BH": { "meta": "VAT added since 2019-09-01 when no VAT account number is on the account", "google": "not verified", "basis": "official", "source": "https://www.facebook.com/business/help/133076073434794" },
+    "OM": { "meta": "VAT added since June 2021 when no tax number is on the account", "google": "not verified", "basis": "official", "source": "https://www.facebook.com/business/help/133076073434794" }
+  },
+  "currencies": { "EG": "EGP", "SA": "SAR", "AE": "AED", "KW": "KWD", "QA": "QAR", "BH": "BHD", "OM": "OMR", "JO": "JOD", "MA": "MAD", "US": "USD", "GB": "GBP" },
+  "policy": {
+    "personal": { "platform": "meta", "source": "https://transparency.meta.com/policies/ad-standards/objectionable-content/privacy-violations-personal-attributes/", "basis": "official" },
+    "health": { "platform": "meta", "source": "https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness/", "basis": "official" },
+    "healthGoogle": { "platform": "google", "source": "https://support.google.com/adspolicy/answer/176031", "basis": "official" },
+    "sensitiveAudience": { "platform": "google", "source": "https://support.google.com/adspolicy/answer/143465", "basis": "official" },
+    "special": { "platform": "meta", "source": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/special-ad-category", "basis": "official" },
+    "finance": { "platform": "meta", "source": "https://transparency.meta.com/policies/ad-standards/restricted-goods-services/financial-services/", "basis": "official" },
+    "misleading": { "platform": "google", "source": "https://support.google.com/adspolicy/answer/6020955", "basis": "official" },
+    "cloaking": { "platform": "google", "source": "https://support.google.com/adspolicy/answer/15938075", "basis": "official" },
+    "evasion": { "platform": "meta", "source": "https://transparency.meta.com/policies/community-standards/account-integrity/", "basis": "official" },
+    "customerList": { "platform": "meta", "source": "https://www.facebook.com/legal/terms/customaudience", "basis": "official" },
+    "customerListGoogle": { "platform": "google", "source": "https://support.google.com/adspolicy/answer/6299717", "basis": "official" }
+  }
+}

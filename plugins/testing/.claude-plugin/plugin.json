@@ -1,0 +1,8 @@
+{
+  "name": "testing",
+  "displayName": "Testing",
+  "version": "0.1.0",
+  "author": { "name": "Abdallah" },
+  "description": "Tests that catch real defects: strategy, unit, integration, API, contract, component, end-to-end, accessibility and load tests, flaky and slow suites, CI gates, mutation testing, and controls against the ways AI-written tests go green without proving anything.",
+  "keywords": ["testing", "xunit", "integration-tests", "playwright", "vitest", "angular", "dotnet", "k6", "flaky-tests", "mutation-testing", "ci"]
+}

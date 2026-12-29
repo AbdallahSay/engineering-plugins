@@ -1,0 +1,9 @@
+{
+  "name": "ui-ux",
+  "displayName": "UI and UX Design",
+  "version": "0.1.0",
+  "author": { "name": "Abdallah" },
+  "license": "MIT",
+  "description": "Lead the design of screens: three real directions before one design, flows and states, ease of use, Arabic and Latin type, colour, design systems, brand kits, words, motion, and scored reviews of rendered screenshots. Names the default looks of AI and the mistakes behind them.",
+  "keywords": ["ui", "ux", "design", "design-review", "typography", "arabic-type", "motion", "animation", "design-system", "brand", "arabic", "rtl", "accessibility", "ux-writing"]
+}

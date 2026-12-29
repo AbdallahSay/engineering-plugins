@@ -1,0 +1,2 @@
+// SessionStart hook: prints a fixed text; reads and sends nothing.
+console.log(`full-review plugin. Load before the work: full-review:review before merging a change; verify-done before calling non-trivial work finished; blind-spots for "what did I miss?"; release before going live; incident after production broke. Also health-check, duties, fix-plan, ai-pitfalls, learn. One review, not several of the same kind. Skip for copy, renames and tiny edits. The project's own rules win.`);

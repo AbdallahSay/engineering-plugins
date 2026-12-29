@@ -1,0 +1,9 @@
+{
+  "name": "business",
+  "displayName": "Business",
+  "version": "0.1.0",
+  "author": { "name": "Abdallah" },
+  "description": "The paperwork and money routine of a small software company or freelancer: offers, agreement outlines, terms and privacy notices that match the real system, invoices, collecting payment and a simple cash view. Egypt, Saudi Arabia and the UAE. Produces drafts and questions for a lawyer or accountant, not legal, tax or financial advice.",
+  "license": "MIT",
+  "keywords": ["business", "freelance", "quote", "contract", "terms", "privacy-notice", "invoice", "e-invoicing", "vat", "cash-flow", "egypt", "saudi-arabia", "uae"]
+}

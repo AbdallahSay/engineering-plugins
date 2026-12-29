@@ -1,0 +1,9 @@
+{
+  "name": "full-review",
+  "displayName": "Full Review",
+  "version": "0.1.0",
+  "author": { "name": "Abdallah" },
+  "license": "MIT",
+  "description": "One complete review that finds what people and AI assistants forget: review a change, check a claim of done, blind spots, release go/no-go, incidents, repository health, privacy, licences and running costs. Uses other installed review skills when they are present.",
+  "keywords": ["code-review", "release", "go-no-go", "blind-spots", "incident", "postmortem", "licences", "privacy", "ai-generated-code", "definition-of-done"]
+}

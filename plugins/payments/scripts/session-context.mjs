@@ -1,0 +1,2 @@
+// SessionStart hook: tells Claude to use this plugin without being asked. Prints a fixed text; reads and sends nothing.
+console.log(`payments plugin: when work takes, holds, refunds, pays out or records money, load the matching skill first, unasked. design: new money features. integrate: gateways, webhooks. subscriptions: renewals. review: judging money code. incident: money looks wrong. ai-pitfalls: before calling AI-written money code done. learn: sources. Skip when no money logic changes. The project's own rules win; warn if they could lose money or charge twice.`);

@@ -1,0 +1,9 @@
+{
+  "name": "frontend",
+  "displayName": "Front End",
+  "version": "0.1.0",
+  "author": { "name": "Abdallah" },
+  "license": "MIT",
+  "description": "Engineer browser apps that hold up in production: components, state, data and forms, server rendering and hydration, Core Web Vitals, accessibility in code, Arabic and RTL, framework upgrades, browser debugging, and the mistakes AI-written front-end code makes.",
+  "keywords": ["frontend", "angular", "react", "nextjs", "vue", "ssr", "hydration", "performance", "accessibility", "rtl", "arabic", "i18n"]
+}

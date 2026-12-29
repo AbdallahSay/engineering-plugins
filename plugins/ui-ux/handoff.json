@@ -1,0 +1,15 @@
+{
+  "receives": {
+    "requirements": "flows",
+    "page-map": "flows",
+    "findings": "review",
+    "customer-signals": "ease",
+    "page-copy": "words",
+    "audience-insight": "ideas",
+    "design-notes": "review"
+  },
+  "delivers": {
+    "screens": "design",
+    "brand-kit": "brand"
+  }
+}

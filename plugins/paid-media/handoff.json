@@ -1,0 +1,14 @@
+{
+  "receives": {
+    "ad-brief": "preflight",
+    "content-pack": "preflight",
+    "social-results": "preflight",
+    "audience-insight": "meta",
+    "released-facts": "launch"
+  },
+  "delivers": {
+    "ad-notes": "preflight",
+    "ad-results": "read",
+    "design-notes": "preflight"
+  }
+}

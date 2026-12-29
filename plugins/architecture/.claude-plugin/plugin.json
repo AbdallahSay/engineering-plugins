@@ -1,0 +1,9 @@
+{
+  "name": "architecture",
+  "displayName": "Architecture",
+  "version": "0.1.0",
+  "license": "MIT",
+  "author": { "name": "Abdallah" },
+  "description": "The structure inside a codebase: choose the architecture that fits, draw module boundaries, model the domain, enforce dependency rules automatically, evolve existing code safely, extract or merge services, find drift and keep AI agents inside the design.",
+  "keywords": ["architecture", "modular-monolith", "vertical-slice", "clean-architecture", "ddd", "module-boundaries", "refactoring", "legacy", "dotnet", "angular"]
+}

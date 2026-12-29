@@ -1,0 +1,8 @@
+{
+  "name": "app-security",
+  "displayName": "App Security",
+  "version": "0.2.0",
+  "author": { "name": "Abdallah" },
+  "description": "Build and check secure web applications: threat modelling, access control, tenant isolation, sessions, uploads, browser vulnerabilities such as XSS and CSRF, leaked secrets, features that use a language model, and a catalogue of insecure habits of AI assistants with scripts and tests that catch them.",
+  "keywords": ["security", "appsec", "xss", "csrf", "csp", "authorization", "multi-tenant", "owasp", "angular", "dotnet", "prompt-injection", "ai-generated-code", "secrets"]
+}
