@@ -1,6 +1,6 @@
 ---
 name: ai-pitfalls
-description: Load this when a blog article made with AI must be trusted, sounds artificial, or a script prints a BL number. 27 mistakes AI makes with articles, publishing and traffic, how to find each and what stops it. Triggers - "BL-11", "is this article true?", "sounds like AI", "المقال ده صح؟", "باين إنه AI".
+description: Load this when a blog article made with AI must be trusted, sounds artificial, or a script prints a BL number. 29 mistakes AI makes with articles, publishing and traffic, how to find each and what stops it. Triggers - "BL-11", "is this article true?", "sounds like AI", "المقال ده صح؟", "باين إنه AI".
 argument-hint: "[BL number or article]"
 ---
 

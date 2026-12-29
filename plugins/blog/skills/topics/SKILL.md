@@ -16,7 +16,9 @@ Goal: questions that a real person has, which this blog can answer better than a
 2. **Exact errors** met this month. The error text is what people type.
 3. **Questions somebody asked** the owner: comments, messages, clients. Without names.
 4. **Searches that already find the blog**: Search Console → `blog:grow`.
-5. **Public questions** without a good answer: forums, issue lists, suggestions of the search box. Note the address and date.
+5. **What people search**: suggestions of the search box in their country and language, forums, issue lists. Note the words, address and date. Suggestions show that a question exists, not how many ask it.
+
+Readers come for the technologies the owner knows and for how to build something. Own mistakes are material for a lesson, not the subject of the blog.
 
 Never a list of "trending topics" from memory, and no invented search volume.
 

@@ -18,7 +18,7 @@ Goal: exactly the text the owner read is live, once, and was seen there. Reply i
 5. Look at what will be sent: `git status`, `git diff --cached`. No draft, proof, key or foreign file. Author name and address of the commit are the ones the owner wants public. Then commit and push, as far as the owner allowed it.
 6. Wait for the build. **Open the live page** at phone width: Arabic beside code, tables, pictures, links, title in the tab, preview card. `seo:audit` checks title, canonical and sitemap.
 7. `node "$B" live <blog> <name> --url <address>`
-8. Not there? The date lies in the future, the build failed (`gh run list`), or a `{{` in code. Read the message before you push again.
+8. Not there? The date lies in the future, the build failed (`gh run list`; the old version stays online), or a `{{` in code. Read the message before you push again.
 
 **Changing**: the address stays. An important correction is said in the article with its date. **Taking down**: only when the owner asks; send the address to the nearest article if one fits.
 

@@ -40,6 +40,9 @@ const digits = (s) => s.replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 0x660).repl
 const read = (p) => readFileSync(p, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
 const words = (s) => s.match(/[\p{L}\p{N}]+/gu)?.length ?? 0;
 
+// Values that stop the whole site from building: a colon with a space, a comment sign or an opening bracket outside quotes.
+export const badYaml = (yaml) => yaml.split('\n').filter((l) => { const m = /^\s*[\w-]+:\s+(.+)$/.exec(l); return m && !/^(["']).*\1\s*(?:#.*)?$/.test(m[1]) && !/^[[{|>]/.test(m[1]) && (/:\s|:$/.test(m[1].replace(/\s#.*$/, '')) || /^[@`%&*!]/.test(m[1])); }).map((l) => l.trim().slice(0, 60));
+
 export function parse(text) {
   const m = /^---\n([\s\S]*?)\n---\n?/.exec(text);
   const front = {};
@@ -98,6 +101,7 @@ export function check(blog, a, all, now) {
   if (t.length > 65) add('BL-01', `title has ${t.length} characters; search results may cut it near 60`);
   if (d && (d.length < 60 || d.length > 170)) add('BL-01', `description has ${d.length} characters; 60 to 170 is useful`);
   if (a.badName || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(a.slug)) add('BL-02', 'file name must be small Latin letters, digits and hyphens: it becomes the address');
+  for (const l of badYaml(/^---\n([\s\S]*?)\n---/.exec(a.text)?.[1] ?? '')) add('BL-28', `put this value in quotes, or the whole site stops building: ${l}`);
   const others = all.filter((x) => x.file !== a.file);
   for (const o of others) {
     if (o.slug === a.slug) add('BL-02', `the address is already used by ${o.name}`);
@@ -223,6 +227,7 @@ export function main(argv, out = console.log) {
     const all = list(blog), some = opt.all ? all : all.filter((a) => a.slug === rest[0]);
     if (!some.length) { out('Nothing to check.'); return 2; }
     let n = 0; for (const a of some) for (const l of check(blog, a, all, now)) { n++; out(`${a.kind} ${a.slug}: ${l}`); }
+    const cfg = join(blog, '_config.yml'); if (existsSync(cfg)) for (const l of badYaml(read(cfg))) { n++; out(`_config.yml: BL-28 put this value in quotes, or the whole site stops building: ${l}`); }
     out(`${some.length} article(s), ${n} lead(s). A person still judges truth, use and voice.`); return n ? 1 : 0;
   }
   const r = act(blog, cmd, rest, opt, now); r.lines.forEach((l) => out(l)); return r.code;

@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { act, check, commands, fingerprint, list, main, numbers, parse, week } from '../scripts/blog.mjs';
+import { act, badYaml, check, commands, fingerprint, list, main, numbers, parse, week } from '../scripts/blog.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const NOW = Date.parse('2027-01-10T10:00:00+02:00'), O = { now: '2027-01-10T10:00:00+02:00' };
@@ -34,6 +34,11 @@ test('BL-01 title, description and a second main heading', () => {
   assert.deepEqual(ids(blog({ body: `# عنوان\n\n${BODY}` })), ['BL-01']);
 });
 test('BL-02 an address in Arabic or with spaces', () => assert.ok(ids(blog({ slug: 'مقال' }), 'مقال').includes('BL-02')));
+test('BL-28 a colon outside quotes breaks the build; quotes, dates, addresses and lists pass', () => {
+  assert.equal(badYaml('description: شروحات: من الفكرة').length, 1);
+  assert.deepEqual(badYaml('title: "شرح: كذا"\ndate: 2026-12-29 12:00:00 +0200\nurl: https://a.b/c\nlinks: [a: b]\nzone: Africa/Cairo # note: x\nkey:'), []);
+  assert.ok(ids(blog({ front: `title: شرح: المقال مش ظاهر\ndescription: ${DESC}\nkind: fix` })).includes('BL-28'));
+});
 test('BL-04 the same headings as another article', () => assert.deepEqual(ids(blog({ posts: { '2026-12-20-first': '\n\n## شكل الغلطة\n\n## التأكد\n', '2026-12-21-second': '' } })), ['BL-04']));
 test('BL-05 worn phrases in two languages; ordinary words pass', () => {
   for (const x of ['في عالمنا اليوم كل حاجة سريعة.', 'في هذا المقال هنشرح.', 'Let\'s dive into it.']) assert.deepEqual(ids(blog({ body: `${x}\n\n${BODY}` })), ['BL-05'], x);

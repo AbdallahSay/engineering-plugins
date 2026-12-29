@@ -29,6 +29,7 @@ What gives it away is the missing person: nothing seen, nothing doubted, every p
 - BL-23 the repair without the cause, so it returns
 - BL-05, BL-04 worn phrases; the same skeleton every week
 - BL-24 steps that skip what the writer takes for granted
+- BL-29 the owner's failure as the headline, where the reader's gain belongs
 - BL-20 "I was up all night" that never happened
 
 ## Prove it

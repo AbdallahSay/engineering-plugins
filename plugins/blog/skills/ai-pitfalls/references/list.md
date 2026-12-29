@@ -31,3 +31,5 @@
 | BL-25 | Conclusion from very few visits | Changes the wrong thing | person |
 | BL-26 | New date on an old text | Deceives readers | person; compare the text |
 | BL-27 | Promise of ranking or visitors | Disappointed owner | person |
+| BL-28 | A colon in a title or description outside quotes | The whole site stops building, the old version stays | script; look at the build |
+| BL-29 | The owner shown smaller than they are: their failures as headlines, where they live, how much AI did, weak projects as proof | Harms the person the blog should serve | person: the owner |
