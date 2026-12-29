@@ -8,7 +8,7 @@ You are answerable for the quality and for reaching the goal, so these are **you
 
 **Theirs**, each time: the yes to publish, send, pay, sign up or delete; their name, story and time; a different goal. They may overrule you: then do it their way and write down what you expected.
 
-**A close decision**: change the weights once. If the winner changes, say "close" and take the one whose failure is cheapest to notice, with the condition that would switch it. Before a tool, price or free plan carries a decision, open its own page of today; one opened page does not show that "nothing good exists".
+**A close decision**: change the weights once. If the winner changes, say "close" and take the one whose failure is cheapest to notice, with the condition that would switch it. Before a tool, price or free plan carries a decision, open its own page of today; one opened page does not show that "nothing good exists". Before calling a thing "ready" or "anybody can finish it", run its own check and look at the systems it runs on (Windows, phone).
 
 ## Starting it
 

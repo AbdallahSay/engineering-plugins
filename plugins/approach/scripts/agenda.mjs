@@ -30,7 +30,8 @@ export function add(a, o) {
   need(isDay(o.day), 'On which day (--day 2027-01-05)?');
   need(o.every === undefined || (Number.isInteger(Number(o.every)) && Number(o.every) > 0), '--every is a number of days.');
   a.last += 1;
-  const x = { id: `A${a.last}`, for: (o.for ?? 'general').trim(), what: o.text.trim(), check: o.check.trim(), who: o.who, day: o.day, ...(o.every ? { every: Number(o.every) } : {}) };
+  const name = (o.for ?? 'general').trim();
+  const x = { id: `A${a.last}`, for: name, what: o.text.trim().startsWith(`${name}: `) ? o.text.trim().slice(name.length + 2) : o.text.trim(), check: o.check.trim(), who: o.who, day: o.day, ...(o.every ? { every: Number(o.every) } : {}) };
   a.items.push(x); return x;
 }
 export function done(a, id, { evidence, now }) {

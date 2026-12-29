@@ -16,6 +16,9 @@ const start = (t) => {
 };
 const task = (day, who = 'me', ...more) => ['add', '--for', 'blog', '--who', who, '--day', day, '--text', 'write down five learners', '--check', 'five names in a note', ...more];
 
+test('the name of the goal is not written twice', (t) => {
+  const { cmd } = start(t); cmd('add', '--for', 'blog', '--who', 'me', '--day', '2027-01-05', '--text', 'blog: write down five learners', '--check', 'five names'); assert.doesNotMatch(cmd('--today', '2027-01-05').out, /blog: blog:/);
+});
 test('late, today and the weeks are told apart', (t) => {
   const { cmd } = start(t);
   assert.equal(cmd('goal', '--for', 'blog', '--text', '100,000 visits').code, 0);
