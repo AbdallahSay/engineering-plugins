@@ -1,6 +1,6 @@
 ---
 name: lead
-description: Load this first for a new idea, product, project or feature, or when asked what to do next. Finds the current stage, orders the tasks, picks the plugin for each stage and keeps going until a gate or a user decision. Triggers - "what next", "start a project", "lead the work", "عندي فكرة", "نبدأ منين", "كمّل", "امشي بالـ approach".
+description: Load this first for a new idea, product, project or feature, or when asked what to do next. Finds the current stage, orders the tasks, picks the plugin for each stage and keeps going until a gate or a user decision. Triggers - "what next", "start a project", "lead the work", "عندي فكرة", "نبدأ منين", "كمّل", "امشي بالـ approach", "سوّقلي".
 ---
 
 # Lead the work
@@ -44,6 +44,8 @@ At stage 1 give each of these a target or a reason why it does not apply: speed,
 - One feature in an existing product: enter at 1, a few lines per stage, skip 3 if nothing visible changes. Concerns it cannot affect are skipped in one command.
 - New product: enter at 0.
 - Anything touching money, permissions, personal data, tenant separation or a migration keeps stages 2 and 6, however small.
+
+The subject may be a **person**: "make people know me", a blog, a profile, finding clients. The same stages, with `marketing:personal` leading; the proof is their real work, and every finished slice of any project is asked: is there a lesson here worth telling under their name?
 
 Marketing starts early, not at release: the message comes from stage 0, content and the list of first customers are prepared while stage 5 runs, and both promise only what has passed gate 6. Every message sent to a person needs the user's approval of its text and recipient.
 

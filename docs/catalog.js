@@ -496,6 +496,7 @@ export const CATALOG = {
    "learn",
    "measure",
    "message",
+   "personal",
    "plan",
    "reach",
    "reply",

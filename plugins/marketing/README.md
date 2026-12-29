@@ -19,6 +19,7 @@ Needs Claude Code, and Node 20 or later for the scripts. No package to install, 
 |---|---|---|---|
 | `plan` | Choosing channels, launching | "Plan our launch" | "ننزل المشروع إزاي؟" |
 | `reach` | Finding who stops, why, and with which words and picture | "Nobody sees our posts" | "محدش بيشوف البوست" |
+| `personal` | Marketing a person, not a product | "Help people find me and my work" | "سوّقلي أنا، مش المشروع" |
 | `message` | Deciding what to say | "What is our promise?" | "نقول إيه للناس؟" |
 | `calendar` | Planning weeks of content | "Two weeks, three hours a week" | "اعمل جدول محتوى" |
 | `brief` | Asking for a piece to be made | "Brief a reel about delivery" | "عايز فيديو عن التوصيل" |

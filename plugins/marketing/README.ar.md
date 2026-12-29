@@ -25,6 +25,7 @@
 |---|---|---|---|
 | `plan` | تختار هتسوّق فين، أو تجهّز إطلاق | "Plan our launch" | "ننزل المشروع إزاي؟" |
 | `reach` | تعرف مين هيقف، وليه، وبأي كلام وصورة | "Nobody sees our posts" | "محدش بيشوف البوست" |
+| `personal` | تسوّق لشخص، مش لمنتج | "Help people find me and my work" | "سوّقلي أنا، مش المشروع" |
 | `message` | تحدد هتقول إيه | "What is our promise?" | "نقول إيه للناس؟" |
 | `calendar` | ترتّب محتوى كام أسبوع | "Two weeks, three hours a week" | "اعمل جدول محتوى" |
 | `brief` | تطلب قطعة تتعمل | "Brief a reel about delivery" | "عايز فيديو عن التوصيل" |
