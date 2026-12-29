@@ -3,6 +3,7 @@
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve as absolute } from 'node:path';
 import { parseArgs } from 'node:util';
+import * as agenda from './agenda.mjs';
 import * as memory from './lessons.mjs';
 import * as rules from './state.mjs';
 
@@ -36,15 +37,24 @@ const HELP = `approach.mjs <command> [options]   (state: <project>/.approach/sta
   lessons                               all of them
   forget L1 --reason "..." --approved "user's words"
 
+  What to do on which day, for all projects of this user (agenda.json beside the lessons); works without a state:
+  agenda                                goals, late, today, then week by week
+  agenda goal --for blog --text "..."        a goal that runs for months
+  agenda review --for blog --evidence "numbers" --learned "..." --tried "what was studied, address" --text "what changes"
+                                        every 7 days; refused while the next two weeks are empty or tasks are late
+  agenda add --for blog --who me|claude --day 2027-01-05 --text "..." --check "how it is seen to be finished" [--every 7]
+  agenda done A1 --evidence "..."  |  agenda move A1 --day D --reason "..."  |  agenda drop A1 --reason "..."
+  agenda told                           the user has seen today's list, so a new session does not repeat it
+
   --project <folder>   default: current folder
 Evidence is recorded, not checked: this tool runs nothing and sends nothing.`;
 
-const option = Object.fromEntries(['project', 'name', 'entry', 'reason', 'stage', 'text', 'approved', 'title', 'check', 'needs', 'evidence', 'uses', 'cause', 'key', 'choice', 'park', 'target', 'skip', 'weak', 'tried', 'result', 'benefit', 'against', 'learned', 'when', 'happened', 'rule', 'differs', 'pays'].map((k) => [k, { type: 'string' }]));
+const option = Object.fromEntries(['project', 'name', 'entry', 'reason', 'stage', 'text', 'approved', 'title', 'check', 'needs', 'evidence', 'uses', 'cause', 'key', 'choice', 'park', 'target', 'skip', 'weak', 'tried', 'result', 'benefit', 'against', 'learned', 'when', 'happened', 'rule', 'differs', 'pays', 'day', 'every', 'who', 'for', 'today'].map((k) => [k, { type: 'string' }]));
 
 try {
   const { values: o, positionals: [command, subject, ...rest] } = parseArgs({ allowPositionals: true, options: { ...option, help: { type: 'boolean', short: 'h' } } });
   if (o.help || !command) { console.log(HELP); process.exit(command || o.help ? 0 : 2); }
-  if (rest.length) throw new rules.RuleError(`Unexpected: ${rest.join(' ')}. Put text in quotes.`);
+  if (rest.length > (command === 'agenda' ? 1 : 0)) throw new rules.RuleError(`Unexpected: ${rest.join(' ')}. Put text in quotes.`);
   const folder = join(absolute(o.project ?? '.'), '.approach');
   const file = join(folder, 'state.json');
   const at = new Date().toISOString();
@@ -98,7 +108,21 @@ try {
     return say(l);
   }
 
-  if (Object.hasOwn(lessonWork, command)) console.log(lessonWork[command]());
+  if (command === 'agenda') {
+    const now = o.today ?? agenda.today(), id = rest[0];
+    if (!agenda.isDay(now)) throw new rules.RuleError('--today is a day such as 2027-01-05.');
+    const plan = {
+      goal: () => { agenda.change((a) => agenda.goal(a, { ...o, now })); return 'Goal recorded.'; },
+      review: () => { agenda.change((a) => agenda.review(a, { ...o, now })); return 'Week closed, plan renewed.'; },
+      add: () => { const x = agenda.change((a) => agenda.add(a, o)); return `${x.id} on ${x.day}.`; },
+      done: () => { const next = agenda.change((a) => agenda.done(a, id, { ...o, now })); return `${id} finished.${next ? ` Again on ${next.day} as ${next.id}.` : ''}`; },
+      move: () => { const x = agenda.change((a) => agenda.move(a, id, o)); return `${id} is on ${x.day} now.`; },
+      drop: () => { agenda.change((a) => agenda.drop(a, id, o)); return `${id} dropped.`; },
+      told: () => { agenda.change((a) => { a.told = now; }); return 'Noted.'; },
+    };
+    if (subject && !Object.hasOwn(plan, subject)) throw new rules.RuleError(`Unknown: agenda ${subject}. See --help.`);
+    console.log(subject ? plan[subject]() : agenda.view(agenda.read(), now));
+  } else if (Object.hasOwn(lessonWork, command)) console.log(lessonWork[command]());
   else if (command === 'init') {
     let exists = true;
     try { readFileSync(file); } catch (e) { if (e.code !== 'ENOENT') throw e; exists = false; }

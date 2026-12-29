@@ -1,6 +1,6 @@
 ---
 name: lead
-description: Load this first for a new idea, product, project or feature, or when asked what to do next. Finds the current stage, orders the tasks, picks the plugin for each stage and keeps going until a gate or a user decision. Triggers - "what next", "start a project", "lead the work", "عندي فكرة", "نبدأ منين", "كمّل", "امشي بالـ approach", "سوّقلي".
+description: Load this first for a new idea, product, project or feature, for a goal that takes months (visits, customers, income) and its plan by weeks, or when asked what to do next. Finds the stage, orders the tasks, picks the plugins and keeps going until a gate or a user decision. Triggers - "what next", "grow it to 100,000", "كبّرها", "نوصل لـ", "start a project", "lead the work", "عندي فكرة", "نبدأ منين", "كمّل", "امشي بالـ approach", "سوّقلي".
 ---
 
 # Lead the work
@@ -17,7 +17,12 @@ Goal: the user says what they want; you know where the work stands, do the next 
 6. **Make it stronger.** Correct is the start. After each round use the `raise` skill, unasked: compare with competitors, weakest point, one bold repair, keep or undo; go on until three rounds in a row bring nothing. The user sees the raised version.
 7. **Gate.** Then use the `gate` skill. Failed: use `return`.
 8. **Learn.** Every mistake a check, review or the user finds, and every repair that was worth it, goes through the `learn` skill, so that the next project starts with it. Small work without stages too.
-9. **Continue** without asking, until a gate that needs the user, a real choice of theirs, or a stop.
+9. **Dates** go into the agenda through the `today` skill: what the user does, what you do, week by week. "What next?" starts there.
+10. **Continue** without asking, until a gate that needs the user, a real choice of theirs, or a stop.
+
+## A goal that runs for months
+
+"100,000 visits", "ten paying customers": no slice finishes it, so you build the plan, and build it again every week. Nobody hands it to you, and the user does not have to ask. → `references/standing-goal.md`: starting it, the weekly round, what it must learn. Dates and tasks stand in the agenda (`today` skill).
 
 ## Stages
 

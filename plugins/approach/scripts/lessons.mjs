@@ -34,7 +34,7 @@ export function read(file = place()) {
 }
 const pause = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 // Two sessions may learn at the same moment: one writes, the other waits and then reads the new file.
-export function update(work, file = place()) {
+export function update(work, file = place(), load = read) {
   mkdirSync(dirname(file), { recursive: true });
   const lock = `${file}.lock`, start = Date.now();
   for (;;) {
@@ -46,7 +46,7 @@ export function update(work, file = place()) {
     }
   }
   try {
-    const b = read(file), result = work(b);
+    const b = load(file), result = work(b);
     try { writeFileSync(`${file}.bak`, readFileSync(file)); } catch (e) { if (e.code !== 'ENOENT') throw e; }
     writeFileSync(`${file}.tmp`, `${JSON.stringify(b, null, 2)}\n`); renameSync(`${file}.tmp`, file);
     return result;

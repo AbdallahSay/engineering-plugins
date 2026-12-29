@@ -19,6 +19,7 @@ Needs Node.js 20 or later. It works alone, with weaker checks for the fields who
 | `return` | A gate failed or a decision changed | "The same bug is back" | "المشكلة رجعت تاني" |
 | `raise` | After every finished round, unasked | "Make it stronger" | "طوّره وخليه أجمد" |
 | `learn` | A mistake or a discovery, in any project | "Don't repeat this" | "الغلطة دي ما تتكررش" |
+| `today` | A session opens with something due, or you want a plan by weeks | "What do I do today?" | "نعمل إيه النهارده؟" |
 | `handoff` | Work moves to another plugin or session | "Continue this in a new session" | "سلّم الشغل لجلسة تانية" |
 
 ## Scripts
@@ -38,6 +39,11 @@ Speed, search, security, data, access, operations, money, launch and truth each 
 ## Learning
 Lessons are kept for all your projects in one file. Each says when it applies, what to do and how to see the mistake. A failure or a repair that was worth it must teach something before the gate opens, and a gate asks for the lessons of its stage in every later project. A lesson that comes back needs a stronger check; after two times, a real test. Seven at most are asked at one gate, and a lesson that stays clean eight times rests.
 
+## Agenda
+What is to be done, on which day, by you or by Claude, for all projects in one file on this computer. The first session of a day tells you what is late and what is due. It speaks only when a session opens, and a date is never permission to publish, send or pay.
+
+A goal that runs for months, such as readers for a blog, is reviewed every seven days: numbers, what the week taught, one new thing studied, and a new plan for two weeks. The tool refuses a review while tasks are late or the next weeks are empty.
+
 ## Conditions
 - Lessons add checks. They never remove one or an approval, and deleting one needs your words.
 - You approve four gates: idea, hard decisions, screens, release. The tool refuses to pass them without your words.
@@ -54,4 +60,4 @@ Lessons are kept for all your projects in one file. Each says when it applies, w
 - The gate conditions are professional judgement, not a standard.
 
 ## Sent outside the computer
-Nothing. At session start a hook prints a short fixed note, the number of lessons, and the stage number if the project has a state file.
+Nothing. At session start a hook prints a short fixed note, the number of lessons, how many tasks are due, and the stage number if the project has a state file.

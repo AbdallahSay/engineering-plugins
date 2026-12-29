@@ -8,9 +8,11 @@ export const CATALOG = {
    "learn",
    "raise",
    "return",
-   "start"
+   "start",
+   "today"
   ],
   "scripts": [
+   "agenda.mjs",
    "approach.mjs",
    "handoff.mjs",
    "lessons.mjs"
