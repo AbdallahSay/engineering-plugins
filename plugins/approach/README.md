@@ -20,6 +20,7 @@ Needs Node.js 20 or later. It works alone, with weaker checks for the fields who
 | `raise` | After every finished round, unasked | "Make it stronger" | "طوّره وخليه أجمد" |
 | `learn` | A mistake or a discovery, in any project | "Don't repeat this" | "الغلطة دي ما تتكررش" |
 | `today` | A session opens with something due, or you want a plan by weeks | "What do I do today?" | "نعمل إيه النهارده؟" |
+| `manage` | Several projects at once, or a marketing decision | "Run my business" | "دير شغلي ووجّهني" |
 | `handoff` | Work moves to another plugin or session | "Continue this in a new session" | "سلّم الشغل لجلسة تانية" |
 
 ## Scripts
@@ -43,6 +44,11 @@ Lessons are kept for all your projects in one file. Each says when it applies, w
 What is to be done, on which day, by you or by Claude, for all projects in one file on this computer. The first session of a day tells you what is late and what is due. It speaks only when a session opens, and a date is never permission to publish, send or pay.
 
 A goal that runs for months, such as readers for a blog, is reviewed every seven days: numbers, what the week taught, one new thing studied, and a new plan for two weeks. The tool refuses a review while tasks are late or the next weeks are empty.
+
+## Decisions
+For several goals together it chooses which one gets the week and writes each larger decision down before the result is known: what it rests on, how strong that is, the best other way, what should be seen, how sure, and when somebody looks. The tool refuses a guess that claims to be sure, and a new decision while an old one waits for its judgement. After ten results it says whether it was too sure.
+
+A goal can lead the week, and only that week. When you give something up, `close` and `agenda end` stop its reminders and keep its files; only your words open it again. The agent `plan-critic` reads a plan or decision without knowing the reasons behind it.
 
 ## Conditions
 - Lessons add checks. They never remove one or an approval, and deleting one needs your words.

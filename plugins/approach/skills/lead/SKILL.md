@@ -20,6 +20,10 @@ Goal: the user says what they want; you know where the work stands, do the next 
 9. **Dates** go into the agenda through the `today` skill: what the user does, what you do, week by week. "What next?" starts there.
 10. **Continue** without asking, until a gate that needs the user, a real choice of theirs, or a stop.
 
+## Several goals, or the whole business
+
+"Run everything", "which of my projects first?", or a marketing decision that takes the user's hours or money: the `manage` skill, above this one. It decides which goal gets the week; this one leads the work inside a goal.
+
 ## A goal that runs for months
 
 "100,000 visits", "ten paying customers": no slice finishes it, so you build the plan, and build it again every week. Nobody hands it to you, and the user does not have to ask. → `references/standing-goal.md`: starting it, the weekly round, what it must learn. Dates and tasks stand in the agenda (`today` skill).

@@ -4,6 +4,7 @@ import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve as absolute } from 'node:path';
 import { parseArgs } from 'node:util';
 import * as agenda from './agenda.mjs';
+import * as bets from './decisions.mjs';
 import * as memory from './lessons.mjs';
 import * as rules from './state.mjs';
 
@@ -25,6 +26,7 @@ const HELP = `approach.mjs <command> [options]   (state: <project>/.approach/sta
   pass 1 --evidence "..." --uses D1,D2|none [--approved "user's words"]
   fail 5 --cause 2 --key short-name --reason "..." --evidence "..."
   resolve --choice scope|decision|risk|stop --approved "user's words"
+  close --reason "..." --approved "user's words"    the user gives this work up: kept, never proposed again; open --approved "..." takes it up again
   slice --name "..." --learned "what to do differently, and what showed it" [--park "reason"]
                                         start the next slice at stage 1
 
@@ -44,17 +46,26 @@ const HELP = `approach.mjs <command> [options]   (state: <project>/.approach/sta
                                         every 7 days; refused while the next two weeks are empty or tasks are late
   agenda add --for blog --who me|claude --day 2027-01-05 --text "..." --check "how it is seen to be finished" [--every 7]
   agenda done A1 --evidence "..."  |  agenda move A1 --day D --reason "..."  |  agenda drop A1 --reason "..."
+  agenda focus --for blog --reason "..."   the one goal that leads this week; the others only keep moving
+  agenda end --for shop --reason "..." --approved "user's words"   the goal is given up, its open tasks are dropped
   agenda told                           the user has seen today's list, so a new session does not repeat it
+
+  Decisions for the whole business, with what was expected (decisions.json beside the agenda); works without a state:
+  decision                              to judge now, running, last results, and whether we are too sure
+  decision add --for blog --text "..." --evidence "numbers or address" --strength measured|seen|guess --against "best other way"
+               --expect "what will be seen" --chance 60 --switch "what would change it" --cost "hours, money" --day 2027-02-01
+  decision judge B1 --result yes|no|unclear|stopped --evidence "..." --learned "..."
+  agenda hours --hours 5                what the user has in a week; tasks take --minutes 20, and a week that is too full is shown
 
   --project <folder>   default: current folder
 Evidence is recorded, not checked: this tool runs nothing and sends nothing.`;
 
-const option = Object.fromEntries(['project', 'name', 'entry', 'reason', 'stage', 'text', 'approved', 'title', 'check', 'needs', 'evidence', 'uses', 'cause', 'key', 'choice', 'park', 'target', 'skip', 'weak', 'tried', 'result', 'benefit', 'against', 'learned', 'when', 'happened', 'rule', 'differs', 'pays', 'day', 'every', 'who', 'for', 'today'].map((k) => [k, { type: 'string' }]));
+const option = Object.fromEntries(['project', 'name', 'entry', 'reason', 'stage', 'text', 'approved', 'title', 'check', 'needs', 'evidence', 'uses', 'cause', 'key', 'choice', 'park', 'target', 'skip', 'weak', 'tried', 'result', 'benefit', 'against', 'learned', 'when', 'happened', 'rule', 'differs', 'pays', 'day', 'every', 'who', 'for', 'today', 'strength', 'expect', 'chance', 'switch', 'cost', 'hours', 'minutes'].map((k) => [k, { type: 'string' }]));
 
 try {
   const { values: o, positionals: [command, subject, ...rest] } = parseArgs({ allowPositionals: true, options: { ...option, help: { type: 'boolean', short: 'h' } } });
   if (o.help || !command) { console.log(HELP); process.exit(command || o.help ? 0 : 2); }
-  if (rest.length > (command === 'agenda' ? 1 : 0)) throw new rules.RuleError(`Unexpected: ${rest.join(' ')}. Put text in quotes.`);
+  if (rest.length > (['agenda', 'decision'].includes(command) ? 1 : 0)) throw new rules.RuleError(`Unexpected: ${rest.join(' ')}. Put text in quotes.`);
   const folder = join(absolute(o.project ?? '.'), '.approach');
   const file = join(folder, 'state.json');
   const at = new Date().toISOString();
@@ -108,7 +119,14 @@ try {
     return say(l);
   }
 
-  if (command === 'agenda') {
+  if (command === 'decision') {
+    const now = o.today ?? agenda.today();
+    if (!agenda.isDay(now)) throw new rules.RuleError('--today is a day such as 2027-01-05.');
+    if (!subject) console.log(bets.view(bets.read(), now));
+    else if (subject === 'add') { const x = bets.change((d) => bets.add(d, { ...o, now })); console.log(`${x.id} recorded. Look on ${x.day}. It is a decision, not a yes to publish, send or pay.`); }
+    else if (subject === 'judge') { const x = bets.change((d) => bets.judge(d, rest[0], { ...o, now })); console.log(`${x.id}: ${x.result}.${x.result === 'no' ? ' Holds the lesson for later work too? Then: learn.' : ''}`); }
+    else throw new rules.RuleError(`Unknown: decision ${subject}. See --help.`);
+  } else if (command === 'agenda') {
     const now = o.today ?? agenda.today(), id = rest[0];
     if (!agenda.isDay(now)) throw new rules.RuleError('--today is a day such as 2027-01-05.');
     const plan = {
@@ -118,6 +136,9 @@ try {
       done: () => { const next = agenda.change((a) => agenda.done(a, id, { ...o, now })); return `${id} finished.${next ? ` Again on ${next.day} as ${next.id}.` : ''}`; },
       move: () => { const x = agenda.change((a) => agenda.move(a, id, o)); return `${id} is on ${x.day} now.`; },
       drop: () => { agenda.change((a) => agenda.drop(a, id, o)); return `${id} dropped.`; },
+      hours: () => { agenda.change((a) => agenda.hours(a, o)); return 'Noted.'; },
+      focus: () => { agenda.change((a) => agenda.focus(a, { ...o, now })); return `This week is led by ${o.for.trim()}.`; },
+      end: () => { const n = agenda.change((a) => agenda.end(a, { ...o, now })); return `Goal ${o.for.trim()} ended, ${n} open task(s) dropped.`; },
       told: () => { agenda.change((a) => { a.told = now; }); return 'Noted.'; },
     };
     if (subject && !Object.hasOwn(plan, subject)) throw new rules.RuleError(`Unknown: agenda ${subject}. See --help.`);
@@ -139,7 +160,8 @@ try {
       for (const [c, x] of Object.entries(s.concerns)) console.log(`  ${c}: ${x.target ? `${x.target} | measured by: ${x.check}` : `does not apply: ${x.skip}`}`);
       if (s.returns.length) console.log(`  Returns: ${s.returns.map((r) => `${r.stage}→${r.cause} ${r.key}`).join(' · ')}`);
     }
-    if (s.blocked) console.log(`STOPPED: stage ${label(s.blocked.stage)} failed ${rules.MAX_SAME_CAUSE} times for "${s.blocked.key}". Ask the user: smaller scope, another decision, accept the risk, or stop.`);
+    if (s.closed) console.log(`CLOSED by the user on ${s.closed.day}: ${s.closed.reason}. Do not continue or propose it.`);
+    else if (s.blocked) console.log(`STOPPED: stage ${label(s.blocked.stage)} failed ${rules.MAX_SAME_CAUSE} times for "${s.blocked.key}". Ask the user: smaller scope, another decision, accept the risk, or stop.`);
     else if (n === null) console.log('All stages passed. Start the next slice.');
     else {
       console.log(`Now: stage ${label(n)}${seen[n] === 'recheck' ? ' (recheck: a decision it relied on changed; check, do not redo blindly)' : ''}.`);
@@ -170,6 +192,8 @@ try {
       pass: () => { rules.pass(s, { ...o, stage: subject, at, lessons: memory.due(memory.read(), rules.stageNumber(subject)) }); const n = rules.current(s); return `Stage ${label(Number(subject))} passed. Next: ${n === null ? 'the next slice' : label(n)}.`; },
       fail: () => { const r = rules.fail(s, { ...o, stage: subject, at }); return r.blocked ? `Failed ${r.times} times for the same cause. STOPPED: the user must choose.` : `Back to stage ${label(Number(o.cause))} (time ${r.times} for this cause).`; },
       resolve: () => (rules.resolve(s, o) ? `Resolved: ${o.choice}.` : 'Work stopped by the user.'),
+      close: () => { rules.close(s, { ...o, at }); return 'Closed. Has it a goal or tasks in the agenda? Then: agenda end, or agenda drop.'; },
+      open: () => { rules.openAgain(s, { ...o, at }); return 'Open again. See status.'; },
       slice: () => { rules.nextSlice(s, o); return `Slice "${s.slice}" starts at stage ${label(1)}.`; },
     };
     if (!Object.hasOwn(actions, command)) throw new rules.RuleError(`Unknown command: ${command}. See --help.`);

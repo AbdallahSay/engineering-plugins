@@ -6,6 +6,7 @@ export const CATALOG = {
    "handoff",
    "lead",
    "learn",
+   "manage",
    "raise",
    "return",
    "start",
@@ -14,10 +15,13 @@ export const CATALOG = {
   "scripts": [
    "agenda.mjs",
    "approach.mjs",
+   "decisions.mjs",
    "handoff.mjs",
    "lessons.mjs"
   ],
-  "agents": [],
+  "agents": [
+   "plan-critic"
+  ],
   "mcp": [],
   "arabic": true,
   "from": [],

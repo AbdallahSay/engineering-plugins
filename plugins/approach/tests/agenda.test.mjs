@@ -63,3 +63,19 @@ test('a goal of months is planned again every week, and an empty or repeated rev
   assert.equal(go('2027-01-08', { '--tried': '' }).code, 1); assert.equal(go('2027-01-08').code, 0); assert.match(cmd('--today', '2027-01-09').out, /last review 2027-01-08: nobody finishes[\s\S]*next review 2027-01-15/);
   cmd('drop', 'A2', '--reason', 'done otherwise'); cmd(...task('2027-01-17')); cmd(...task('2027-01-25')); assert.match(go('2027-01-15').out, /same words/);
 });
+
+test('one goal leads the week, and only that week', (t) => {
+  const { cmd } = start(t); cmd('goal', '--for', 'blog', '--text', '100,000 visits', '--today', '2027-01-05'); assert.doesNotMatch(cmd('--today', '2027-01-05').out, /no goal leads/);
+  cmd('goal', '--for', 'shop', '--text', 'ten paying shops', '--today', '2027-01-05'); assert.match(cmd('--today', '2027-01-05').out, /no goal leads yet/);
+  assert.equal(cmd('focus', '--for', 'blog', '--today', '2027-01-05').code, 1); assert.equal(cmd('focus', '--for', 'other', '--reason', 'the longest way still to go').code, 1);
+  assert.equal(cmd('focus', '--for', 'blog', '--reason', 'readers are awaited this week', '--today', '2027-01-05').code, 0);
+  assert.match(cmd('--today', '2027-01-09').out, /blog leads: readers are awaited/); assert.match(cmd('--today', '2027-01-10').out, /no goal leads yet/);
+});
+test('a goal given up takes its tasks with it, needs the words of the user, and touches no other', (t) => {
+  const { cmd } = start(t); cmd('goal', '--for', 'blog', '--text', '100,000 visits'); cmd('goal', '--for', 'shop', '--text', 'ten paying shops'); cmd(...task('2027-01-07'));
+  cmd('add', '--for', 'shop', '--who', 'me', '--day', '2027-01-07', '--text', 'call two shops', '--check', 'two answers'); cmd('focus', '--for', 'blog', '--reason', 'readers are awaited this week');
+  assert.match(cmd('end', '--for', 'blog', '--reason', 'time goes elsewhere').out, /user's decision/);
+  assert.match(cmd('end', '--for', 'blog', '--reason', 'time goes elsewhere', '--approved', 'I leave it').out, /1 open task/);
+  const out = cmd('--today', '2027-01-05').out; assert.doesNotMatch(out, /learners|100,000|blog/); assert.match(out, /call two shops/);
+  assert.equal(cmd('end', '--for', 'blog', '--reason', 'time goes elsewhere', '--approved', 'I leave it').code, 1);
+});

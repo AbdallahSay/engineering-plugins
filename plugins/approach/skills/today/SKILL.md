@@ -13,6 +13,7 @@ Goal: the user opens a session and knows in ten seconds what to do, without reme
 
 1. `node "$A" agenda`: goals, late, today, then week by week.
 2. **Check before telling.** Is a task finished already? Look in the files or at the live page, record `done` with what you saw. Yours that are due and need no yes: do them now, or say when.
+   A decision to be judged today: `manage`, before new work.
 3. Tell: theirs for today first, with minutes when you know them; then what you will do; then one line about the week. At most three things for one day. The rest on request.
 4. `node "$A" agenda told`, so that the next session of the day does not repeat it.
 

@@ -86,7 +86,8 @@ export function recall(s, l, { result, evidence, stage }) {
   need(n === current(s), `Stage ${current(s)} is the current one.`);
   s.recalled[l.id] = { stage: n, version: l.version, result, evidence };
 }
-const free = (s) => need(!s.blocked, `Stopped: stage ${s.blocked?.stage} failed ${MAX_SAME_CAUSE} times for "${s.blocked?.key}". The user must choose first (resolve).`);
+const free = (s) => { need(!s.closed, `The user closed this work on ${s.closed?.day}: ${s.closed?.reason}. Only they open it again (open).`); notBlocked(s); };
+const notBlocked = (s) => need(!s.blocked, `Stopped: stage ${s.blocked?.stage} failed ${MAX_SAME_CAUSE} times for "${s.blocked?.key}". The user must choose first (resolve).`);
 
 export function decide(s, { id: d, stage, text: words, approved }) {
   free(s);
@@ -212,6 +213,7 @@ export function fail(s, { stage, cause, key, reason, evidence, at }) {
 }
 
 export function resolve(s, { choice, approved }) {
+  need(!s.closed, 'The user closed this work. Only they open it again (open).');
   need(s.blocked, 'Nothing is stopped.');
   need(['scope', 'decision', 'risk', 'stop'].includes(choice), 'Choice must be scope, decision, risk or stop.');
   text(approved, `The user's own words (--approved)`, 1);
@@ -220,6 +222,17 @@ export function resolve(s, { choice, approved }) {
   for (const r of s.returns) if (r.key === s.blocked.key && r.stage === s.blocked.stage) r.settled = true;
   s.blocked = null;
   return true;
+}
+
+// The user gives work up. It is kept, no longer proposed, and nobody continues it without their words.
+export function close(s, { reason, approved, at }) {
+  need(!s.closed, 'Closed already.');
+  s.closed = { day: at.slice(0, 10), reason: text(reason, 'Why it ends (--reason)', 5), approved: text(approved, `The user's own words (--approved)`, 1) };
+}
+export function openAgain(s, { approved, at }) {
+  need(s.closed, 'This work is not closed.');
+  s.history.push({ type: 'closed', ...s.closed, opened: at.slice(0, 10), words: text(approved, `The user's own words (--approved)`, 1) });
+  s.closed = null;
 }
 
 export function addTask(s, { id: t, title, stage, needs, check }) {
@@ -244,6 +257,7 @@ export function finishTask(s, { id: t, evidence, at }) {
 }
 
 export function reopenTask(s, { id: t, reason }) {
+  need(!s.closed, 'The user closed this work. Only they open it again (open).');
   const task = s.tasks.find((x) => x.id === t);
   need(task, `No task ${t}.`);
   text(reason, 'Reason (--reason)');

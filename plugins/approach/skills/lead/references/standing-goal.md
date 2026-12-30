@@ -27,6 +27,7 @@ You are answerable for the quality and for reaching the goal, so these are **you
 
 The session note says when it is due. In this order:
 
+0. **More than one goal?** The `manage` skill opens the week for all of them and judges the decisions that are due.
 1. **Close** what is late: done with evidence, moved with a reason, or dropped.
 2. **Measure**: the numbers of the week, with period and tool. Small numbers are counted, not explained: under about 100 visits read *who came and what they did*, not percentages.
 3. **Expected against found.** A surprise is worth more than a success.

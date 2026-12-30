@@ -251,3 +251,12 @@ test('screens cannot pass before somebody looked whether they are true to life',
   p.ok('look', 'truth', '--stage', '3', '--evidence', 'twelve pictures named with the names covered');
   p.ok('pass', '3', ...E, ...YES);
 });
+
+test('work the user gave up stays closed until they open it', (t) => {
+  const p = project(t); p.ok('init', '--name', 'Shop');
+  p.no(/own words/, 'close', '--reason', 'time goes elsewhere'); p.no(/Why it ends/, 'close', ...YES);
+  p.ok('close', '--reason', 'time goes elsewhere', '--approved', 'I leave it');
+  assert.match(p.ok('next'), /CLOSED by the user/); assert.match(p.hook(), /closed this work/);
+  p.no(/closed this work/, 'decide', 'D1', '--stage', '0', '--text', 'build it anyway'); p.no(/closed this work/, 'slice', '--name', 'Second', '--park', 'x reason', '--learned', 'something else entirely'); p.no(/already/, 'close', '--reason', 'time goes elsewhere', ...YES);
+  p.no(/own words/, 'open'); p.ok('open', '--approved', 'take it up again'); assert.match(p.ok('next'), /Now: stage 0/); p.no(/not closed/, 'open', ...YES);
+});
